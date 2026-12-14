@@ -2,6 +2,8 @@ class SyncGroupsJob
   include Sidekiq::Job
 
   def perform
+    # Banco vazio (primeira sincronização) não conta: todos os grupos pareceriam novos.
+    @announce = WhatsappGroup.exists?
     WaClient.groups.each { |group| sync_group(group) }
   end
 
@@ -9,6 +11,7 @@ class SyncGroupsJob
 
   def sync_group(group)
     wa_group = WhatsappGroup.find_or_initialize_by(jid: group["jid"])
+    new_group = wa_group.new_record?
     wa_group.update!(
       name: group["name"],
       participants_count: group["participants_count"],
@@ -16,6 +19,7 @@ class SyncGroupsJob
     )
 
     sync_participants(wa_group, group["participants"]) if group.key?("participants")
+    SendAiNoticeJob.perform_async(wa_group.id) if new_group && @announce
   end
 
   def sync_participants(wa_group, participants)
