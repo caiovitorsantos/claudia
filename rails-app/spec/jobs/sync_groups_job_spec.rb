@@ -44,6 +44,20 @@ RSpec.describe SyncGroupsJob do
     expect(group.synced_at).to be_present
   end
 
+  it "guarda o telefone real de quem vem com id LID, sem apagar o já conhecido" do
+    body = ->(phone) { [ { jid: "g1@g.us", name: "G", participants: [ { jid: "9@lid", phone: phone, admin: false } ] } ].to_json }
+    stub_request(:get, "#{wa_service_url}/groups").to_return(
+      { status: 200, body: body.call("5511999999999"), headers: { "Content-Type" => "application/json" } },
+      { status: 200, body: body.call(nil), headers: { "Content-Type" => "application/json" } }
+    )
+
+    2.times { described_class.new.perform }
+
+    participant = GroupParticipant.sole
+    expect(participant.phone_number).to eq("9")
+    expect(participant.real_phone).to eq("5511999999999")
+  end
+
   it "sincroniza os participantes retornados junto com o grupo" do
     stub_request(:get, "#{wa_service_url}/groups").to_return(
       status: 200,
