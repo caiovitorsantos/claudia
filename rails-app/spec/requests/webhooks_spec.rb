@@ -21,6 +21,19 @@ RSpec.describe "Webhooks", type: :request do
     expect(response).to have_http_status(:no_content)
   end
 
+  it "guarda o push_name de quem ainda não tem nome, sem trocar o que já existe" do
+    group = WhatsappGroup.create!(jid: "g1@g.us", name: "Vôlei")
+    sem_nome = GroupParticipant.create!(whatsapp_group: group, jid: "1@lid", phone_number: "1")
+    com_nome = GroupParticipant.create!(whatsapp_group: group, jid: "2@lid", phone_number: "2", name: "Ana")
+    headers = { "Authorization" => ENV.fetch("INTERNAL_API_TOKEN") }
+
+    post "/webhooks/whatsapp", params: params.merge(push_name: "Bia"), as: :json, headers: headers
+    post "/webhooks/whatsapp", params: params.merge(participant_jid: "2@lid", push_name: "Outro"), as: :json, headers: headers
+
+    expect(sem_nome.reload.name).to eq("Bia")
+    expect(com_nome.reload.name).to eq("Ana")
+  end
+
   it "dispara os fluxos do comando com quem mandou e o texto" do
     group = WhatsappGroup.create!(jid: "g1@g.us", name: "Vôlei")
     list = group.member_lists.create!(name: "Espera")
