@@ -100,7 +100,7 @@
             base:
               used_by_flows: "usada por los flujos: %{flows}"
   cynthia:
-    signature: "_😒 Cynth.ia_ | _— Cynth.ia, a regañadientes_ | _Cynth.ia. De nada, supongo._ | _ugh. — Cynth.ia_"
+    signature: "_Cynth.ia_ | _— Cynth.ia 😊_ | _Para lo que necesites, avisa. — Cynth.ia_ | _¡Hasta la próxima! — Cynth.ia_"
   locales:
     label: "Idioma"
     "pt-BR": "Português"
@@ -180,7 +180,7 @@
         list_command: "!lista"
         list_reply_html: "<strong>ASISTENCIA 21/10</strong>\n\n1. Adriana ✅\n2. Bruno ❌\n3. Carla ✅\n4. Diego\n\n<strong>Sueltos</strong>\n1. Pedro\n\n<em>😒 Cynth.ia</em>"
         wait_command: "!espera"
-        wait_reply_html: "Diego entró en la lista de espera 👍\n\n<em>— Cynth.ia, a regañadientes</em>"
+        wait_reply_html: "Diego entró en la lista de espera 👍\n\n<em>— Cynth.ia 😊</em>"
         thanks: "¡Gracias, Cynth.ia!"
         seen: "Cynth.ia lo vio y no respondió. 😒"
       features:
@@ -212,7 +212,7 @@
   sessions:
     new:
       title: "Entrar"
-      greeting: "Ugh… ¿otra vez tú? Pasa ya."
+      greeting: "¡Bienvenido de nuevo! Inicia sesión para continuar."
       username: "Usuario"
       password: "Contraseña"
       submit: "Entrar"
@@ -528,19 +528,19 @@
   assistant:
     title: "Conversación con Cynth.ia"
     open: "Hablar con Cynth.ia"
-    subtitle: "asistente del panel, a regañadientes"
+    subtitle: "asistente del panel"
     context: "en el grupo %{group}"
     reset: "Nueva conversación"
     reset_confirm: "¿Borrar esta conversación? Las propuestas sin confirmar se descartan."
     loading: "Cargando…"
-    typing: "Cynth.ia está escribiendo… sin prisa."
+    typing: "Cynth.ia está escribiendo…"
     placeholder: "Ej.: crea una rutina cada martes a las 14h con la lista de asistencia"
     send: "Enviar"
     message_label: "Mensaje para Cynth.ia"
-    hello: "Ugh, hola. Pregunta cómo usar el panel o pídeme crear una plantilla, una rutina o una variable. Te lo muestro antes de guardar."
-    no_key_html: "Ugh. Todavía no tengo cerebro: falta la clave de Anthropic. Pon <code>ANTHROPIC_API_KEY</code> en el <code>.env</code> y reinicia el panel."
-    api_error: "Ugh, no puedo pensar ahora: %{error}"
-    refused: "Eso no lo voy a hacer. Pide otra cosa."
+    hello: "¡Hola! Pregunta cómo usar el panel o pídeme crear una plantilla, una rutina o una variable. Te lo muestro antes de guardar."
+    no_key_html: "Todavía no puedo responder: falta la clave de Anthropic. Pon <code>ANTHROPIC_API_KEY</code> en el <code>.env</code> y reinicia el panel."
+    api_error: "No pude responder ahora: %{error}"
+    refused: "Eso no lo puedo hacer. ¿Te ayudo con otra cosa?"
     confirm: "Confirmar"
     cancel: "Cancelar"
     open_group: "abrir en el grupo"
@@ -554,17 +554,17 @@
         create_template: "nueva plantilla \"%{name}\""
         create_flow: "nuevo flujo \"%{name}\""
         set_variable: "variable {{%{name}}}"
-      confirm_hint: "_Admin: responde *sí* a este mensaje y lo hago. Ugh._"
+      confirm_hint: "_Admin: responde *sí* a este mensaje y lo hago._"
       ai_notice: "Hola, soy Cynth.ia, la asistente de este grupo. Cuando alguien me menciona, respondo usando la IA de Anthropic, una empresa tercera, y para eso le envío la pregunta y datos de este grupo (nunca el teléfono de los participantes ni valores sensibles, como la clave Pix). Solo respondo cuando me mencionan."
       result:
-        done: "Hecho: %{what}. De nada."
+        done: "Hecho: %{what}."
         failed: "No funcionó (%{what}): %{result}"
         pending: "Aún pendiente: %{what}"
         cancelled: "Cancelado: %{what}"
-      admins_only: "%{command} es solo para admins. Ugh."
+      admins_only: "%{command} es solo para admins."
     status:
       pending: "Esperándote."
-      done: "Hecho. De nada."
+      done: "Hecho."
       failed: "No funcionó: %{result}"
       cancelled: "Cancelado. Genial, menos trabajo."
   logs:
@@ -584,5 +584,5 @@
       resend: "Reenviar"
       empty: "Nada enviado todavía. Paz."
     resend:
-      notice: "Reenviado. De nada."
+      notice: "Reenviado."
       alert: "No pude reenviar: %{error}"

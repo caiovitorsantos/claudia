@@ -100,7 +100,7 @@
             base:
               used_by_flows: "usado pelos fluxos: %{flows}"
   cynthia:
-    signature: "_😒 Cynth.ia_ | _— Cynth.ia, contra a vontade_ | _Cynth.ia. De nada, eu acho._ | _ugh. — Cynth.ia_"
+    signature: "_Cynth.ia_ | _— Cynth.ia 😊_ | _Qualquer coisa, é só chamar. — Cynth.ia_ | _Até a próxima! — Cynth.ia_"
   locales:
     label: "Idioma"
     "pt-BR": "Português"
@@ -180,7 +180,7 @@
         list_command: "!lista"
         list_reply_html: "<strong>PRESENÇA 21/10</strong>\n\n1. Adriana ✅\n2. Bruno ❌\n3. Carla ✅\n4. Diego\n\n<strong>Avulsos</strong>\n1. Pedro\n\n<em>😒 Cynth.ia</em>"
         wait_command: "!espera"
-        wait_reply_html: "Diego entrou na espera 👍\n\n<em>— Cynth.ia, contra a vontade</em>"
+        wait_reply_html: "Diego entrou na espera 👍\n\n<em>— Cynth.ia 😊</em>"
         thanks: "Valeu, Cynth.ia!"
         seen: "Cynth.ia visualizou e não respondeu. 😒"
       features:
@@ -212,7 +212,7 @@
   sessions:
     new:
       title: "Entrar"
-      greeting: "Ugh… de novo você? Entra logo, vai."
+      greeting: "Bem-vindo de volta! Entre para continuar."
       username: "Usuário"
       password: "Senha"
       submit: "Entrar"
@@ -528,19 +528,19 @@
   assistant:
     title: "Conversa com a Cynth.ia"
     open: "Falar com a Cynth.ia"
-    subtitle: "assistente do painel, de má vontade"
+    subtitle: "assistente do painel"
     context: "no grupo %{group}"
     reset: "Nova conversa"
     reset_confirm: "Apagar esta conversa? Propostas não confirmadas são descartadas."
     loading: "Carregando…"
-    typing: "Cynth.ia está digitando… sem pressa."
+    typing: "Cynth.ia está digitando…"
     placeholder: "Ex.: cria uma rotina toda terça às 14h com a lista de presença"
     send: "Enviar"
     message_label: "Mensagem para a Cynth.ia"
-    hello: "Ugh, oi. Pergunta como usar o painel ou pede pra eu criar um template, uma rotina ou uma variável. Eu mostro antes de salvar."
-    no_key_html: "Ugh. Ainda não tenho cérebro: falta a chave da Anthropic. Coloque <code>ANTHROPIC_API_KEY</code> no <code>.env</code> e reinicie o painel."
-    api_error: "Ugh, não consegui pensar agora: %{error}"
-    refused: "Isso eu não vou fazer. Pede outra coisa."
+    hello: "Oi! Pergunte como usar o painel ou peça para eu criar um template, uma rotina ou uma variável. Eu mostro antes de salvar."
+    no_key_html: "Ainda não consigo responder: falta a chave da Anthropic. Coloque <code>ANTHROPIC_API_KEY</code> no <code>.env</code> e reinicie o painel."
+    api_error: "Não consegui responder agora: %{error}"
+    refused: "Isso eu não posso fazer. Posso ajudar com outra coisa?"
     confirm: "Confirmar"
     cancel: "Cancelar"
     open_group: "abrir no grupo"
@@ -554,17 +554,17 @@
         create_template: "novo template \"%{name}\""
         create_flow: "novo fluxo \"%{name}\""
         set_variable: "variável {{%{name}}}"
-      confirm_hint: "_Admin: responde *sim* a esta mensagem que eu faço. Ugh._"
+      confirm_hint: "_Admin: responda *sim* a esta mensagem e eu faço._"
       ai_notice: "Oi, sou a Cynth.ia, assistente deste grupo. Quando alguém me marca, respondo usando a IA da Anthropic, uma empresa terceira, e para isso envio a ela a pergunta e dados deste grupo (nunca o telefone dos participantes nem valores sensíveis, como a chave Pix). Só respondo quando me marcam."
       result:
-        done: "Feito: %{what}. De nada."
+        done: "Feito: %{what}."
         failed: "Não deu (%{what}): %{result}"
         pending: "Ainda pendente: %{what}"
         cancelled: "Cancelado: %{what}"
-      admins_only: "%{command} é só pra admin. Ugh."
+      admins_only: "%{command} é só para admins."
     status:
       pending: "Aguardando você."
-      done: "Feito. De nada."
+      done: "Feito."
       failed: "Não deu: %{result}"
       cancelled: "Cancelado. Ótimo, menos trabalho."
   logs:
@@ -584,5 +584,5 @@
       resend: "Reenviar"
       empty: "Nada enviado ainda. Paz."
     resend:
-      notice: "Reenviei. De nada."
+      notice: "Reenviei."
       alert: "Não consegui reenviar: %{error}"
