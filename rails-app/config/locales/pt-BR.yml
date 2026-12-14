@@ -244,6 +244,8 @@
       more: "Mais ações"
       ai_notice_sent: "Aviso de IA: enviado em %{date}"
       ai_notice_pending: "Aviso de IA: não enviado"
+      send_ai_notice: "Enviar aviso de IA ao grupo"
+      send_ai_notice_confirm: "Enviar o aviso de IA para %{name} no WhatsApp? A mensagem vai para todos os membros e não dá para desfazer."
       remove: "Remover do painel"
       remove_confirm: "Remover %{name} do painel? Ele volta na próxima sincronização se você ainda for membro. Listas, templates e fluxos deste grupo também serão apagados."
       leave: "Sair do grupo no WhatsApp"
@@ -329,6 +331,8 @@
     leave:
       notice: "Saí do grupo %{name}. Sem despedida, do jeito que eu gosto."
       alert: "Não consegui sair do grupo: %{error}"
+    ai_notice:
+      notice: "Aviso de IA na fila. Recarrega pra ver o selo mudar."
     destroy:
       notice: "Tirei %{name} do painel. Ele volta na próxima sincronização se você ainda estiver nele."
     leave_selected:
@@ -551,7 +555,7 @@
         create_flow: "novo fluxo \"%{name}\""
         set_variable: "variável {{%{name}}}"
       confirm_hint: "_Admin: responde *sim* a esta mensagem que eu faço. Ugh._"
-      ai_notice: "Oi, sou a Cynth.ia. Este grupo usa um painel que registra quem confirmou presença e quem pagou. Quando alguém me marca aqui, eu respondo usando a IA da Anthropic, uma empresa terceira. Para isso envio a ela a pergunta e dados deste grupo: nome de exibição dos participantes (nunca o telefone), quem é admin, listas, presença da rodada, pagamentos, templates, fluxos e o nome das variáveis (nunca o valor, como a chave Pix). Só respondo quando me marcam."
+      ai_notice: "Oi, sou a Cynth.ia, assistente deste grupo. Quando alguém me marca, respondo usando a IA da Anthropic, uma empresa terceira, e para isso envio a ela a pergunta e dados deste grupo (nunca o telefone dos participantes nem valores sensíveis, como a chave Pix). Só respondo quando me marcam."
       result:
         done: "Feito: %{what}. De nada."
         failed: "Não deu (%{what}): %{result}"

@@ -63,6 +63,17 @@ RSpec.describe "Groups", type: :request do
       expect(WhatsappGroup.exists?(group.id)).to be(true)
     end
 
+    it "enfileira o aviso de IA pelo painel, só se ainda não saiu" do
+      expect(SendAiNoticeJob).to receive(:perform_async).with(group.id).once
+
+      post ai_notice_group_path(group)
+
+      expect(response).to redirect_to(group_path(group))
+
+      MessageLog.create!(group_jid: group.jid, kind: MessageLog::AI_NOTICE, status: "sent", sent_at: Time.current, rendered_body: "x")
+      post ai_notice_group_path(group)
+    end
+
     it "remove da lista sem chamar o wa-service" do
       delete group_path(group)
 

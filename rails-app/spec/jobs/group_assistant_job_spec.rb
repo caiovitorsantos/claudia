@@ -86,7 +86,7 @@ RSpec.describe GroupAssistantJob do
       expect(api_stub).not_to have_been_requested
       notice = MessageLog.sole
       expect(notice).to have_attributes(kind: "ai_notice", status: "failed")
-      expect(notice.rendered_body).to include("Anthropic", "presença", "pagou", "nunca o telefone", "Só respondo quando me marcam")
+      expect(notice.rendered_body).to include("Anthropic", "nunca o telefone", "Só respondo quando me marcam")
       expect(group.ai_notice_sent_at).to be_nil
       expect(DeliverMessageJob).not_to have_received(:perform_async)
     end

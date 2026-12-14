@@ -24,6 +24,11 @@
       <%= button_to t(".remove"), group_path(@group), method: :delete,
             form: { data: { turbo_confirm: t(".remove_confirm", name: @group.name) } },
             class: "w-full text-left px-4 py-2 hover:bg-wa-panel cursor-pointer" %>
+      <% unless @group.ai_notice_sent_at %>
+        <%= button_to t(".send_ai_notice"), ai_notice_group_path(@group), method: :post,
+              form: { data: { turbo_confirm: t(".send_ai_notice_confirm", name: @group.name) } },
+              class: "w-full text-left px-4 py-2 hover:bg-wa-panel cursor-pointer" %>
+      <% end %>
       <%= button_to t(".leave"), leave_group_path(@group), method: :post,
             form: { data: { turbo_confirm: t(".leave_confirm", name: @group.name) } },
             class: "w-full text-left px-4 py-2 text-red-400 hover:bg-red-950/40 cursor-pointer" %>
