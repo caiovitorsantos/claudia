@@ -52,6 +52,7 @@ class TemplateRenderer
     def builtin(key, now, whatsapp_group, mentioned_jids)
       case key
       when "data" then now.strftime("%d/%m")
+      when Template::DATE_OFFSET then (now + Regexp.last_match(1).to_i.days).strftime("%d/%m")
       when "mes" then month_name(now.month, whatsapp_group)
       when "mes_num" then now.strftime("%m")
       when "mes_anterior" then month_name(now.prev_month.month, whatsapp_group)

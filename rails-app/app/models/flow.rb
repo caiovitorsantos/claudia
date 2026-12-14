@@ -149,6 +149,7 @@ class Flow < ApplicationRecord
 
   def provided_variables(template)
     template.default_variables.keys + whatsapp_group.variables.keys + Template::BUILTIN_VARIABLES +
+      template.variable_names.grep(Template::DATE_OFFSET) +
       (command? ? COMMAND_VARIABLES : []) + template.variable_names.select { |key| whatsapp_group.provides_variable?(key) }
   end
 end
