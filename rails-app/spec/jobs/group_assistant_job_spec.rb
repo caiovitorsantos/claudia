@@ -62,7 +62,7 @@ RSpec.describe GroupAssistantJob do
     action = AssistantAction.sole
     expect(action).to have_attributes(channel: "group", status: "pending", message_log: MessageLog.last)
     expect(action.payload["group_id"]).to eq(group.id)
-    expect(MessageLog.last.rendered_body).to include("@1 Propus.", "{{pix}} = volei@x", "responde *sim*")
+    expect(MessageLog.last.rendered_body).to include("@1 Propus.", "{{pix}} = volei@x", "responda *sim*")
     expect(AssistantAction.panel).to be_empty
   end
 

@@ -100,7 +100,7 @@
             base:
               used_by_flows: "used by flows: %{flows}"
   cynthia:
-    signature: "_😒 Cynth.ia_ | _— Cynth.ia, against her will_ | _Cynth.ia. You're welcome, I guess._ | _ugh. — Cynth.ia_"
+    signature: "_Cynth.ia_ | _— Cynth.ia 😊_ | _Anything else, just ask. — Cynth.ia_ | _See you next time! — Cynth.ia_"
   locales:
     label: "Language"
     "pt-BR": "Português"
@@ -180,7 +180,7 @@
         list_command: "!list"
         list_reply_html: "<strong>ATTENDANCE 10/21</strong>\n\n1. Adriana ✅\n2. Bruno ❌\n3. Carla ✅\n4. Diego\n\n<strong>Drop-ins</strong>\n1. Pedro\n\n<em>😒 Cynth.ia</em>"
         wait_command: "!waitlist"
-        wait_reply_html: "Diego joined the waitlist 👍\n\n<em>— Cynth.ia, against her will</em>"
+        wait_reply_html: "Diego joined the waitlist 👍\n\n<em>— Cynth.ia 😊</em>"
         thanks: "Thanks, Cynth.ia!"
         seen: "Cynth.ia saw it and didn't reply. 😒"
       features:
@@ -212,7 +212,7 @@
   sessions:
     new:
       title: "Sign in"
-      greeting: "Ugh… you again? Fine, come in."
+      greeting: "Welcome back! Sign in to continue."
       username: "Username"
       password: "Password"
       submit: "Sign in"
@@ -528,19 +528,19 @@
   assistant:
     title: "Chat with Cynth.ia"
     open: "Talk to Cynth.ia"
-    subtitle: "panel assistant, reluctantly"
+    subtitle: "panel assistant"
     context: "in group %{group}"
     reset: "New chat"
     reset_confirm: "Delete this chat? Unconfirmed proposals are discarded."
     loading: "Loading…"
-    typing: "Cynth.ia is typing… no rush."
+    typing: "Cynth.ia is typing…"
     placeholder: "E.g.: create a routine every Tuesday at 2pm with the attendance list"
     send: "Send"
     message_label: "Message to Cynth.ia"
-    hello: "Ugh, hi. Ask how the panel works or tell me to create a template, a routine or a variable. I'll show it before saving."
-    no_key_html: "Ugh. No brain yet: the Anthropic key is missing. Put <code>ANTHROPIC_API_KEY</code> in <code>.env</code> and restart the panel."
-    api_error: "Ugh, can't think right now: %{error}"
-    refused: "Not doing that. Ask for something else."
+    hello: "Hi! Ask how the panel works or ask me to create a template, a routine or a variable. I'll show it before saving."
+    no_key_html: "I can't answer yet: the Anthropic key is missing. Put <code>ANTHROPIC_API_KEY</code> in <code>.env</code> and restart the panel."
+    api_error: "I couldn't answer right now: %{error}"
+    refused: "I can't do that. Can I help with something else?"
     confirm: "Confirm"
     cancel: "Cancel"
     open_group: "open in group"
@@ -554,17 +554,17 @@
         create_template: "new template \"%{name}\""
         create_flow: "new flow \"%{name}\""
         set_variable: "variable {{%{name}}}"
-      confirm_hint: "_Admin: reply *yes* to this message and I'll do it. Ugh._"
+      confirm_hint: "_Admin: reply *yes* to this message and I'll do it._"
       ai_notice: "Hi, I'm Cynth.ia, this group's assistant. When someone mentions me, I answer using AI from Anthropic, a third-party company, and to do that I send it the question and data from this group (never phone numbers or sensitive values, like the Pix key). I only answer when mentioned."
       result:
-        done: "Done: %{what}. You're welcome."
+        done: "Done: %{what}."
         failed: "Didn't work (%{what}): %{result}"
         pending: "Still pending: %{what}"
         cancelled: "Cancelled: %{what}"
-      admins_only: "%{command} is admins only. Ugh."
+      admins_only: "%{command} is for admins only."
     status:
       pending: "Waiting for you."
-      done: "Done. You're welcome."
+      done: "Done."
       failed: "Didn't work: %{result}"
       cancelled: "Cancelled. Great, less work."
   logs:
@@ -584,5 +584,5 @@
       resend: "Resend"
       empty: "Nothing sent yet. Peace."
     resend:
-      notice: "Resent. You're welcome."
+      notice: "Resent."
       alert: "Couldn't resend: %{error}"

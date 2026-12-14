@@ -45,7 +45,7 @@ test("RF-27/TM-21: comando que altera dados só para admin", async ({ request })
   rails(`g = WhatsappGroup.find_by(jid: "${G}"); g.flows.where(command: "!setpix").delete_all; g.flows.create!(name: "e2e-setpix", trigger: "command", command: "!setpix", steps: [{ "type" => "set_variable", "name" => "pix", "value" => "{{argumento}}" }])`);
   clearThrottle();
   await webhook(request, { group_jid: G, kind: "command", message_id: mid(), participant_jid: jid(4), push_name: "e2e-Pessoa4", text: "!setpix e2e-atacante" });
-  await expect.poll(async () => (await sentTo(request)).map((s) => s.message).join("\n"), { timeout: 30_000 }).toContain("!setpix é só pra admin");
+  await expect.poll(async () => (await sentTo(request)).map((s) => s.message).join("\n"), { timeout: 30_000 }).toContain("!setpix é só para admins");
   expect(rails(`print WhatsappGroup.find_by(jid: "${G}").variables["pix"]`)).toBe("e2e-pix@example.invalid");
   // admin (Pessoa1) roda
   await webhook(request, { group_jid: G, kind: "command", message_id: mid(), participant_jid: jid(1), push_name: "e2e-Pessoa1", text: "!setpix e2e-pix2@example.invalid" });
@@ -106,7 +106,7 @@ test("TM-04/RF-26: 2a menção (admin) não reenvia o aviso; proposta só execut
   const proposal = (await sentTo(request))[0].message as string;
   expect(proposal).not.toContain("Anthropic"); // sem segundo aviso
   expect(proposal).toContain("e2e_grupo");
-  expect(proposal).toMatch(/responde \*sim\*/);
+  expect(proposal).toMatch(/responda \*sim\*/);
   expect(rails(`print MessageLog.where(group_jid: "${G}", kind: "ai_notice").count`)).toBe("1");
   const waId = rails(`print MessageLog.where(group_jid: "${G}").where.not(wa_message_id: nil).order(:id).last.wa_message_id`);
   const varSet = () => rails(`print WhatsappGroup.find_by(jid: "${G}").variables.key?("e2e_grupo")`);

@@ -72,7 +72,7 @@ RSpec.describe "Webhooks", type: :request do
 
       send_event("command", "!pix golpe@x")
       expect(RunFlowJob).not_to have_received(:perform_async)
-      expect(MessageLog.last.rendered_body).to eq("!pix é só pra admin. Ugh.")
+      expect(MessageLog.last.rendered_body).to eq("!pix é só para admins.")
 
       send_event("command", "!pix volei@x", jid: "9@lid")
       expect(RunFlowJob).to have_received(:perform_async).with(pix.id, anything).once
@@ -94,7 +94,7 @@ RSpec.describe "Webhooks", type: :request do
       send_event("reply", "Sim!", jid: "9@lid", message_id: "PROP1")
       expect(action.reload.status).to eq("done")
       expect(group.reload.variables).to eq("pix" => "v@x")
-      expect(MessageLog.last.rendered_body).to eq("Feito: variável {{pix}}. De nada.")
+      expect(MessageLog.last.rendered_body).to eq("Feito: variável {{pix}}.")
     end
 
     it "TM-08: sim de admin a uma proposta com mais de 1 h não executa (T5)" do
@@ -131,7 +131,7 @@ RSpec.describe "Webhooks", type: :request do
 
       post "/webhooks/whatsapp", params: event, as: :json, headers: token
       expect(RunFlowJob).not_to have_received(:perform_async)
-      expect(MessageLog.last.rendered_body).to include("só pra admin")
+      expect(MessageLog.last.rendered_body).to include("só para admins")
 
       post "/webhooks/whatsapp", params: event.merge(from_me: true), as: :json, headers: token
       expect(RunFlowJob).to have_received(:perform_async).with(pix.id, include("origem" => "comando")).once
