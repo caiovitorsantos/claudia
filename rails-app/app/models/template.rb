@@ -1,6 +1,8 @@
 class Template < ApplicationRecord
-  # {{nome}} ou {{nome:parametro}} (parâmetro usado por listas e regras de grupo).
-  VARIABLE_PATTERN = /(?<!@)\{\{(\w+(?::\w+)?)\}\}/
+  # {{nome}}, {{nome:parametro}} (parâmetro usado por listas e regras de grupo) ou {{data+N}}.
+  VARIABLE_PATTERN = /(?<!@)\{\{(\w+(?:[:+]\w+)?)\}\}/
+  # {{data+2}}: a data do envio mais N dias (dd/mm).
+  DATE_OFFSET = /\Adata\+(\d{1,3})\z/
   # Qualquer {{...}} que não é menção. Para a validação: o que não casa com VARIABLE_PATTERN (hífen,
   # espaço) sairia literal no grupo, então conta como variável sem fonte (RF-06, WHA-20).
   PLACEHOLDER_PATTERN = /(?<!@)\{\{([^{}]+)\}\}/

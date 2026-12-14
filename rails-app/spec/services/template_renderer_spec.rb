@@ -125,6 +125,7 @@ RSpec.describe TemplateRenderer do
       let(:now) { Time.zone.parse("2026-10-13 14:00") }
 
       it "preenche data e meses a partir de now" do
+        expect(described_class.call(Template.new(body: "{{data+1}} e {{data+10}}"), {}, now: Time.zone.local(2026, 12, 28)).body).to eq("29/12 e 07/01")
         template = Template.new(body: "PRESENÇA {{data}} | {{mes}} ({{mes_num}}) | PAGAMENTO {{mes_anterior}}")
 
         result = described_class.call(template, {}, now: now)

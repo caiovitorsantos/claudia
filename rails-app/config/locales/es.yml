@@ -513,7 +513,7 @@
       body: "Cuerpo (usa {{variable}} para marcadores)"
       detected: "Variables detectadas:"
       none_detected: "ninguna variable detectada"
-      builtin_html: "Automáticas (se completan al enviar): <code class=\"font-mono\">{{data}}</code> (dd/mm), <code class=\"font-mono\">{{mes}}</code>, <code class=\"font-mono\">{{mes_num}}</code>, <code class=\"font-mono\">{{mes_anterior}}</code>."
+      builtin_html: "Automáticas (se completan al enviar): <code class=\"font-mono\">{{data}}</code> (dd/mm), <code class=\"font-mono\">{{data+1}}</code> (hoy más 1 día; usa +2, +3…), <code class=\"font-mono\">{{mes}}</code>, <code class=\"font-mono\">{{mes_num}}</code>, <code class=\"font-mono\">{{mes_anterior}}</code>."
       mentions_html: "Menciones: <code class=\"font-mono\">@{{Nombre}}</code> o <code class=\"font-mono\">@{{5511999999999}}</code> menciona a una persona; <code class=\"font-mono\">@{{todos}}</code> avisa a todos en el grupo. Listas, variables y reglas de %{group} (ej.: <code class=\"font-mono\">{{lista:mensal}}</code>, <code class=\"font-mono\">{{pix}}</code>, <code class=\"font-mono\">{{presenca}}</code>) están en la página del grupo. En flujos de comando: <code class=\"font-mono\">{{remetente}}</code> y <code class=\"font-mono\">{{argumento}}</code> (el texto después del comando)."
       preview: "Vista previa"
       active: "Activo"

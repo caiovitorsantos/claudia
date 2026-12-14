@@ -513,7 +513,7 @@
       body: "Body (use {{variable}} for placeholders)"
       detected: "Detected variables:"
       none_detected: "no variables detected"
-      builtin_html: "Automatic (filled in when sending): <code class=\"font-mono\">{{data}}</code> (dd/mm), <code class=\"font-mono\">{{mes}}</code> (month), <code class=\"font-mono\">{{mes_num}}</code>, <code class=\"font-mono\">{{mes_anterior}}</code> (last month)."
+      builtin_html: "Automatic (filled in when sending): <code class=\"font-mono\">{{data}}</code> (dd/mm), <code class=\"font-mono\">{{data+1}}</code> (today plus 1 day; use +2, +3…), <code class=\"font-mono\">{{mes}}</code> (month), <code class=\"font-mono\">{{mes_num}}</code>, <code class=\"font-mono\">{{mes_anterior}}</code> (last month)."
       mentions_html: "Mentions: <code class=\"font-mono\">@{{Name}}</code> or <code class=\"font-mono\">@{{5511999999999}}</code> mentions a person; <code class=\"font-mono\">@{{todos}}</code> pings every group member. Lists, variables and rules of %{group} (e.g. <code class=\"font-mono\">{{lista:mensal}}</code>, <code class=\"font-mono\">{{pix}}</code>, <code class=\"font-mono\">{{presenca}}</code>) are listed on the group page. In command flows: <code class=\"font-mono\">{{remetente}}</code> (sender) and <code class=\"font-mono\">{{argumento}}</code> (the text after the command)."
       preview: "Preview"
       active: "Active"
