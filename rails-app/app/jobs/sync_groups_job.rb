@@ -29,6 +29,7 @@ class SyncGroupsJob
         jid: participant["jid"],
         phone_number: phone_number_from_jid(participant["jid"]),
         name: participant["name"],
+        real_phone: participant["phone"].presence,
         admin: participant["admin"] == true,
         synced_at: Time.current
       }
@@ -41,6 +42,7 @@ class SyncGroupsJob
         unique_by: [ :whatsapp_group_id, :jid ],
         on_duplicate: Arel.sql(
           "name = COALESCE(EXCLUDED.name, group_participants.name), " \
+          "real_phone = COALESCE(EXCLUDED.real_phone, group_participants.real_phone), " \
           "phone_number = EXCLUDED.phone_number, admin = EXCLUDED.admin, synced_at = EXCLUDED.synced_at, " \
           "updated_at = EXCLUDED.updated_at"
         )

@@ -44,6 +44,8 @@ app.get("/groups", async (_req, res) => {
     participants: group.participants.map((participant) => ({
       jid: participant.id,
       name: whatsapp.getContactName(participant.id) ?? participant.name ?? participant.notify,
+      // Em grupo com endereço LID o id não é o telefone; o telefone vem em jid (@s.whatsapp.net), quando o WhatsApp informa.
+      phone: participant.jid?.endsWith("@s.whatsapp.net") ? participant.jid.split("@")[0] : participant.id.endsWith("@s.whatsapp.net") ? participant.id.split(/[:@]/)[0] : undefined,
       admin: Boolean(participant.admin), // "admin" ou "superadmin" (criador)
     })),
   }));
