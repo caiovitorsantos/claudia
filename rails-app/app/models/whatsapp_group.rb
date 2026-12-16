@@ -108,7 +108,7 @@ class WhatsappGroup < ApplicationRecord
 
   def members_of(list_keys)
     group_participants.joins(:member_lists).where(member_lists: { key: list_keys }).distinct
-      .sort_by { |participant| participant.label.to_s.downcase }
+      .sort_by { |participant| GroupParticipant.sort_key(participant.label) }
   end
 
   def format_list(items)
