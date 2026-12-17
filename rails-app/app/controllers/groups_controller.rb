@@ -8,7 +8,7 @@ class GroupsController < ApplicationController
 
   def show
     @group = WhatsappGroup.includes(:member_lists, :group_rules).find(params[:id])
-    @participants = @group.group_participants.includes(:member_lists).order(:name)
+    @participants = @group.group_participants.includes(:member_lists).sort_by { |participant| GroupParticipant.sort_key(participant.label) }
     @templates = @group.templates.order(:name)
     @flows = @group.flows.order(:trigger, :name)
     @attendance_rule = @group.rule("attendance")

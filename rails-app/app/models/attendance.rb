@@ -106,7 +106,7 @@ module Attendance
         in_lists = ->(participant, list_keys) { participant.member_lists.any? { |list| list_keys.include?(list.key) } }
         people = list_key ? people.select { |p| in_lists.(p, keys) } : people.reject { |p| in_lists.(p, tracked_keys(rule)) }
         guests = list_key ? [] : Response.where(message_log: current_round(rule), group_participant_id: nil, status: "confirmed").pluck(:guest_name)
-        group.format_list((people.map(&:label) + guests).sort_by { |label| label.to_s.downcase })
+        group.format_list((people.map(&:label) + guests).sort_by { |label| GroupParticipant.sort_key(label) })
       when "pendentes"
         statuses = statuses(rule)
         people = group.members_of(keys).reject { |participant| statuses.key?(participant.id) }
