@@ -3,6 +3,32 @@ require "rails_helper"
 RSpec.describe SyncGroupsJob do
   let(:wa_service_url) { ENV.fetch("WA_SERVICE_URL") }
 
+  describe "aviso de IA ao entrar num grupo novo" do
+    def stub_groups(*jids)
+      stub_request(:get, "#{wa_service_url}/groups").to_return(
+        status: 200, body: jids.map { |jid| { jid: jid, name: jid, participants_count: 1 } }.to_json, headers: { "Content-Type" => "application/json" }
+      )
+    end
+
+    it "enfileira só para o grupo que não existia" do
+      WhatsappGroup.create!(jid: "velho@g.us", name: "Velho")
+      stub_groups("velho@g.us", "novo@g.us")
+      queued = []
+      allow(SendAiNoticeJob).to receive(:perform_async) { |id| queued << id }
+
+      described_class.new.perform
+
+      expect(queued).to eq([ WhatsappGroup.find_by!(jid: "novo@g.us").id ])
+    end
+
+    it "não dispara na primeira sincronização, com o banco vazio" do
+      stub_groups("a@g.us", "b@g.us")
+      expect(SendAiNoticeJob).not_to receive(:perform_async)
+
+      described_class.new.perform
+    end
+  end
+
   it "faz upsert dos grupos retornados pelo wa-service" do
     stub_request(:get, "#{wa_service_url}/groups").to_return(
       status: 200,
@@ -16,6 +42,20 @@ RSpec.describe SyncGroupsJob do
     expect(group.name).to eq("Grupo 1")
     expect(group.participants_count).to eq(3)
     expect(group.synced_at).to be_present
+  end
+
+  it "guarda o telefone real de quem vem com id LID, sem apagar o já conhecido" do
+    body = ->(phone) { [ { jid: "g1@g.us", name: "G", participants: [ { jid: "9@lid", phone: phone, admin: false } ] } ].to_json }
+    stub_request(:get, "#{wa_service_url}/groups").to_return(
+      { status: 200, body: body.call("5511999999999"), headers: { "Content-Type" => "application/json" } },
+      { status: 200, body: body.call(nil), headers: { "Content-Type" => "application/json" } }
+    )
+
+    2.times { described_class.new.perform }
+
+    participant = GroupParticipant.sole
+    expect(participant.phone_number).to eq("9")
+    expect(participant.real_phone).to eq("5511999999999")
   end
 
   it "sincroniza os participantes retornados junto com o grupo" do

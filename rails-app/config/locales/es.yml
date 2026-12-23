@@ -100,7 +100,7 @@
             base:
               used_by_flows: "usada por los flujos: %{flows}"
   cynthia:
-    signature: "_😒 Claud.ia_ | _— Claud.ia, a regañadientes_ | _Claud.ia. De nada, supongo._ | _ugh. — Claud.ia_"
+    signature: "_Claud.ia_ | _— Claud.ia 😊_ | _Para lo que necesites, avisa. — Claud.ia_ | _¡Hasta la próxima! — Claud.ia_"
   locales:
     label: "Idioma"
     "pt-BR": "Português"
@@ -180,7 +180,7 @@
         list_command: "!lista"
         list_reply_html: "<strong>ASISTENCIA 21/10</strong>\n\n1. Adriana ✅\n2. Bruno ❌\n3. Carla ✅\n4. Diego\n\n<strong>Sueltos</strong>\n1. Pedro\n\n<em>😒 Claud.ia</em>"
         wait_command: "!espera"
-        wait_reply_html: "Diego entró en la lista de espera 👍\n\n<em>— Claud.ia, a regañadientes</em>"
+        wait_reply_html: "Diego entró en la lista de espera 👍\n\n<em>— Claud.ia 😊</em>"
         thanks: "¡Gracias, Claud.ia!"
         seen: "Claud.ia lo vio y no respondió. 😒"
       features:
@@ -212,7 +212,7 @@
   sessions:
     new:
       title: "Entrar"
-      greeting: "Ugh… ¿otra vez tú? Pasa ya."
+      greeting: "¡Bienvenido de nuevo! Inicia sesión para continuar."
       username: "Usuario"
       password: "Contraseña"
       submit: "Entrar"
@@ -244,6 +244,8 @@
       more: "Más acciones"
       ai_notice_sent: "Aviso de IA: enviado el %{date}"
       ai_notice_pending: "Aviso de IA: no enviado"
+      send_ai_notice: "Enviar aviso de IA al grupo"
+      send_ai_notice_confirm: "¿Enviar el aviso de IA a %{name} en WhatsApp? El mensaje llega a todos los miembros y no se puede deshacer."
       remove: "Quitar del panel"
       remove_confirm: "¿Quitar %{name} del panel? Vuelve en la próxima sincronización si sigues siendo miembro. Las listas, plantillas y flujos de este grupo también se borrarán."
       leave: "Salir del grupo en WhatsApp"
@@ -329,6 +331,8 @@
     leave:
       notice: "Salí del grupo %{name}. Sin despedidas, como me gusta."
       alert: "No pude salir del grupo: %{error}"
+    ai_notice:
+      notice: "Aviso de IA en cola. Recarga para ver el cambio de la insignia."
     destroy:
       notice: "Quité %{name} del panel. Vuelve en la próxima sincronización si sigues en él."
     leave_selected:
@@ -509,7 +513,7 @@
       body: "Cuerpo (usa {{variable}} para marcadores)"
       detected: "Variables detectadas:"
       none_detected: "ninguna variable detectada"
-      builtin_html: "Automáticas (se completan al enviar): <code class=\"font-mono\">{{data}}</code> (dd/mm), <code class=\"font-mono\">{{mes}}</code>, <code class=\"font-mono\">{{mes_num}}</code>, <code class=\"font-mono\">{{mes_anterior}}</code>."
+      builtin_html: "Automáticas (se completan al enviar): <code class=\"font-mono\">{{data}}</code> (dd/mm), <code class=\"font-mono\">{{data+1}}</code> (hoy más 1 día; usa +2, +3…), <code class=\"font-mono\">{{mes}}</code>, <code class=\"font-mono\">{{mes_num}}</code>, <code class=\"font-mono\">{{mes_anterior}}</code>."
       mentions_html: "Menciones: <code class=\"font-mono\">@{{Nombre}}</code> o <code class=\"font-mono\">@{{5511999999999}}</code> menciona a una persona; <code class=\"font-mono\">@{{todos}}</code> avisa a todos en el grupo. Listas, variables y reglas de %{group} (ej.: <code class=\"font-mono\">{{lista:mensal}}</code>, <code class=\"font-mono\">{{pix}}</code>, <code class=\"font-mono\">{{presenca}}</code>) están en la página del grupo. En flujos de comando: <code class=\"font-mono\">{{remetente}}</code> y <code class=\"font-mono\">{{argumento}}</code> (el texto después del comando)."
       preview: "Vista previa"
       active: "Activo"
@@ -524,19 +528,19 @@
   assistant:
     title: "Conversación con Claud.ia"
     open: "Hablar con Claud.ia"
-    subtitle: "asistente del panel, a regañadientes"
+    subtitle: "asistente del panel"
     context: "en el grupo %{group}"
     reset: "Nueva conversación"
     reset_confirm: "¿Borrar esta conversación? Las propuestas sin confirmar se descartan."
     loading: "Cargando…"
-    typing: "Claud.ia está escribiendo… sin prisa."
+    typing: "Claud.ia está escribiendo…"
     placeholder: "Ej.: crea una rutina cada martes a las 14h con la lista de asistencia"
     send: "Enviar"
     message_label: "Mensaje para Claud.ia"
-    hello: "Ugh, hola. Pregunta cómo usar el panel o pídeme crear una plantilla, una rutina o una variable. Te lo muestro antes de guardar."
-    no_key_html: "Ugh. Todavía no tengo cerebro: falta la clave de Anthropic. Pon <code>ANTHROPIC_API_KEY</code> en el <code>.env</code> y reinicia el panel."
-    api_error: "Ugh, no puedo pensar ahora: %{error}"
-    refused: "Eso no lo voy a hacer. Pide otra cosa."
+    hello: "¡Hola! Pregunta cómo usar el panel o pídeme crear una plantilla, una rutina o una variable. Te lo muestro antes de guardar."
+    no_key_html: "Todavía no puedo responder: falta la clave de Anthropic. Pon <code>ANTHROPIC_API_KEY</code> en el <code>.env</code> y reinicia el panel."
+    api_error: "No pude responder ahora: %{error}"
+    refused: "Eso no lo puedo hacer. ¿Te ayudo con otra cosa?"
     confirm: "Confirmar"
     cancel: "Cancelar"
     open_group: "abrir en el grupo"
@@ -550,17 +554,17 @@
         create_template: "nueva plantilla \"%{name}\""
         create_flow: "nuevo flujo \"%{name}\""
         set_variable: "variable {{%{name}}}"
-      confirm_hint: "_Admin: responde *sí* a este mensaje y lo hago. Ugh._"
-      ai_notice: "Hola, soy Claud.ia. Este grupo usa un panel que registra quién confirmó asistencia y quién pagó. Cuando alguien me menciona aquí, respondo usando la IA de Anthropic, una empresa tercera. Para eso le envío la pregunta y datos de este grupo: nombre visible de los participantes (nunca el teléfono), quién es admin, listas, asistencia de la ronda, pagos, plantillas, flujos y el nombre de las variables (nunca el valor, como la clave Pix). Solo respondo cuando me mencionan."
+      confirm_hint: "_Admin: responde *sí* a este mensaje y lo hago._"
+      ai_notice: "Hola, soy Claud.ia, la asistente de este grupo. Cuando alguien me menciona, respondo usando la IA de Anthropic, una empresa tercera, y para eso le envío la pregunta y datos de este grupo (nunca el teléfono de los participantes ni valores sensibles, como la clave Pix). Solo respondo cuando me mencionan."
       result:
-        done: "Hecho: %{what}. De nada."
+        done: "Hecho: %{what}."
         failed: "No funcionó (%{what}): %{result}"
         pending: "Aún pendiente: %{what}"
         cancelled: "Cancelado: %{what}"
-      admins_only: "%{command} es solo para admins. Ugh."
+      admins_only: "%{command} es solo para admins."
     status:
       pending: "Esperándote."
-      done: "Hecho. De nada."
+      done: "Hecho."
       failed: "No funcionó: %{result}"
       cancelled: "Cancelado. Genial, menos trabajo."
   logs:
@@ -580,5 +584,5 @@
       resend: "Reenviar"
       empty: "Nada enviado todavía. Paz."
     resend:
-      notice: "Reenviado. De nada."
+      notice: "Reenviado."
       alert: "No pude reenviar: %{error}"

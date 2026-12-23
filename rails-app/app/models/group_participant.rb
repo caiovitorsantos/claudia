@@ -10,6 +10,11 @@ class GroupParticipant < ApplicationRecord
     display_name || name || phone_number
   end
 
+  # Ordem alfabética ignorando acentos e caixa ("Álvaro" antes de "Bruno").
+  def self.sort_key(label)
+    I18n.transliterate(label.to_s).downcase
+  end
+
   # RF-29: rótulo para o que vai à Anthropic. Nunca o telefone nem o JID.
   def ai_label
     display_name || name || "Participante ##{id}"

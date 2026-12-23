@@ -47,7 +47,7 @@ RSpec.describe "Idiomas do painel", type: :request do
 
     group.update!(locale: "en")
     expect(TemplateRenderer.call(Template.new(body: "{{mes}}"), {}, whatsapp_group: group, now: Time.zone.local(2026, 9, 1)).body).to eq("September")
-    expect(group.signature).to include("against her will")
+    expect(group.signature).to include("just ask")
 
     group.update!(signature: "_minha_", locale: "es")
     expect(group.signature).to eq("_minha_")

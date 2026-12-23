@@ -31,3 +31,9 @@ RSpec.describe GroupParticipant do
     expect(same_jid_other_group).to be_valid
   end
 end
+
+RSpec.describe GroupParticipant, ".sort_key" do
+  it "ordena ignorando acentos e caixa" do
+    expect([ "bruno", "Álvaro", "Zeca", nil ].sort_by { |label| described_class.sort_key(label) }).to eq([ nil, "Álvaro", "bruno", "Zeca" ])
+  end
+end

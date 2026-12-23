@@ -17,7 +17,7 @@ class GroupAssistantJob
     group = WhatsappGroup.find(group_id)
     jid = event["participant_jid"].to_s
     return if jid.blank? || !CynthiaAssistant.available? || !within_limits?(group, jid)
-    return unless ai_notice_delivered?(group)
+    return unless group.deliver_ai_notice
 
     sender = group.participant_for!(jid, event["push_name"])
     text, actions = CynthiaAssistant.new.reply_in_group(group, sender: sender, text: event["text"].to_s)
@@ -46,27 +46,6 @@ class GroupAssistantJob
 
   def within?(key, limit, ttl)
     Sidekiq.redis { |redis| redis.call("INCR", key).tap { redis.call("EXPIRE", key, ttl.to_i) } } <= limit
-  end
-
-  # RF-28: o aviso sai antes (envio síncrono, para só seguir se ele saiu). Falhou: não responde, e a próxima
-  # menção tenta de novo. O lock evita dois avisos com menções simultâneas.
-  def ai_notice_delivered?(group)
-    return true if group.ai_notice_sent_at
-
-    lock = "cynthia:notice:#{group.id}"
-    return false unless Sidekiq.redis { |redis| redis.call("SET", lock, "1", "NX", "EX", "120") } == "OK"
-
-    begin
-      notice = MessageLog.create!(group_jid: group.jid, kind: MessageLog::AI_NOTICE, status: "pending",
-                                  rendered_body: I18n.t("assistant.group.ai_notice", locale: group.locale))
-      DeliverMessageJob.new.perform(notice.id)
-      notice.reload.status == "sent"
-    rescue SendGuard::ThrottledError, WaClient::Error => e
-      Rails.logger.warn("GroupAssistantJob: aviso de IA não saiu: #{e.message}")
-      false
-    ensure
-      Sidekiq.redis { |redis| redis.call("DEL", lock) }
-    end
   end
 
   # RF-29: o modelo só conhece o nome da variável; o valor entra aqui, depois da Anthropic.

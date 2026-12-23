@@ -18,11 +18,19 @@ class WebhooksController < ActionController::API
       text: params[:text].to_s
     }
     from_me = params[:from_me] == true
+    save_push_name(group, event) if group && !from_me
     route_event(group, event, from_me: from_me) if group
     head :no_content
   end
 
   private
+
+  # Nome que o WhatsApp manda junto da mensagem: preenche o de quem ainda está sem (o da sincronização tem prioridade).
+  def save_push_name(group, event)
+    return if event[:push_name].blank? || event[:participant_jid].blank?
+
+    group.group_participants.where(jid: event[:participant_jid], name: [ nil, "" ]).update_all(name: event[:push_name].to_s)
+  end
 
   def route_event(group, event, from_me: false)
     case event[:kind]

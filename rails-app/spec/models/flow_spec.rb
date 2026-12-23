@@ -53,6 +53,12 @@ RSpec.describe Flow do
       expect(flow.(literal).tap(&:validate).errors[:steps].join).to include("lista:e2e-lista", " pix ")
     end
 
+    it "aceita {{data+N}} como variável automática" do
+      template = group.templates.create!(name: "Prazo", body: "Até {{data+2}}")
+
+      expect(group.flows.new(name: "x", trigger: "command", command: "!prazo", steps: [ step("send_message", template_id: template.id.to_s) ])).to be_valid
+    end
+
     it "aceita {{remetente}} em fluxos de comando e variáveis definidas por um passo anterior" do
       template = group.templates.create!(name: "Pix", body: "{{remetente}}: {{pix}}")
       flow = group.flows.new(name: "x", trigger: "command", command: "!pix", steps: [

@@ -96,6 +96,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
     t.string "jid", null: false
     t.string "name"
     t.string "phone_number"
+    t.string "real_phone"
     t.datetime "synced_at"
     t.datetime "updated_at", null: false
     t.bigint "whatsapp_group_id", null: false
@@ -171,7 +172,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
     t.string "locale", default: "pt-BR", null: false
     t.string "name"
     t.integer "participants_count"
-    t.string "signature", default: "_😒 Claud.ia_ | _— Claud.ia, contra a vontade_ | _Claud.ia. De nada, eu acho._ | _ugh. — Claud.ia_", null: false
+    t.string "signature", default: "_Claud.ia_ | _— Claud.ia 😊_ | _Qualquer coisa, é só chamar. — Claud.ia_ | _Até a próxima! — Claud.ia_", null: false
     t.datetime "synced_at"
     t.datetime "updated_at", null: false
     t.jsonb "variables", default: {}, null: false

@@ -100,7 +100,7 @@ RSpec.describe CynthiaAssistant do
     stub_request(:post, api).to_return(status: 401, headers: { "Content-Type" => "application/json" },
                                        body: { type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } }.to_json)
 
-    expect { described_class.new.reply("oi") }.to raise_error(CynthiaAssistant::Error, /não consegui pensar/)
+    expect { described_class.new.reply("oi") }.to raise_error(CynthiaAssistant::Error, /não consegui responder/i)
   end
 
   it "no grupo, não admin não cria proposta mesmo que a ferramenta esteja na lista (RF-26)" do

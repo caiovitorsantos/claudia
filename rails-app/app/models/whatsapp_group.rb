@@ -57,6 +57,27 @@ class WhatsappGroup < ApplicationRecord
     MessageLog.where(group_jid: jid, kind: MessageLog::AI_NOTICE, status: "sent").minimum(:sent_at)
   end
 
+  # RF-28: entrega o aviso de IA de terceiro (um por grupo), síncrono, para o chamador só seguir se ele saiu. Falhou: false,
+  # e quem chamou tenta de novo. O lock evita dois avisos simultâneos.
+  def deliver_ai_notice
+    return true if ai_notice_sent_at
+
+    lock = "cynthia:notice:#{id}"
+    return false unless Sidekiq.redis { |redis| redis.call("SET", lock, "1", "NX", "EX", "120") } == "OK"
+
+    begin
+      notice = MessageLog.create!(group_jid: jid, kind: MessageLog::AI_NOTICE, status: "pending",
+                                  rendered_body: I18n.t("assistant.group.ai_notice", locale: locale))
+      DeliverMessageJob.new.perform(notice.id)
+      notice.reload.status == "sent"
+    rescue SendGuard::ThrottledError, WaClient::Error => e
+      Rails.logger.warn("aviso de IA não saiu: #{e.message}")
+      false
+    ensure
+      Sidekiq.redis { |redis| redis.call("DEL", lock) }
+    end
+  end
+
   def rule(kind)
     group_rules.find { |rule| rule.kind == kind }
   end
@@ -87,7 +108,7 @@ class WhatsappGroup < ApplicationRecord
 
   def members_of(list_keys)
     group_participants.joins(:member_lists).where(member_lists: { key: list_keys }).distinct
-      .sort_by { |participant| participant.label.to_s.downcase }
+      .sort_by { |participant| GroupParticipant.sort_key(participant.label) }
   end
 
   def format_list(items)

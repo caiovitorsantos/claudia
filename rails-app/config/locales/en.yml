@@ -100,7 +100,7 @@
             base:
               used_by_flows: "used by flows: %{flows}"
   cynthia:
-    signature: "_😒 Claud.ia_ | _— Claud.ia, against her will_ | _Claud.ia. You're welcome, I guess._ | _ugh. — Claud.ia_"
+    signature: "_Claud.ia_ | _— Claud.ia 😊_ | _Anything else, just ask. — Claud.ia_ | _See you next time! — Claud.ia_"
   locales:
     label: "Language"
     "pt-BR": "Português"
@@ -180,7 +180,7 @@
         list_command: "!list"
         list_reply_html: "<strong>ATTENDANCE 10/21</strong>\n\n1. Adriana ✅\n2. Bruno ❌\n3. Carla ✅\n4. Diego\n\n<strong>Drop-ins</strong>\n1. Pedro\n\n<em>😒 Claud.ia</em>"
         wait_command: "!waitlist"
-        wait_reply_html: "Diego joined the waitlist 👍\n\n<em>— Claud.ia, against her will</em>"
+        wait_reply_html: "Diego joined the waitlist 👍\n\n<em>— Claud.ia 😊</em>"
         thanks: "Thanks, Claud.ia!"
         seen: "Claud.ia saw it and didn't reply. 😒"
       features:
@@ -212,7 +212,7 @@
   sessions:
     new:
       title: "Sign in"
-      greeting: "Ugh… you again? Fine, come in."
+      greeting: "Welcome back! Sign in to continue."
       username: "Username"
       password: "Password"
       submit: "Sign in"
@@ -244,6 +244,8 @@
       more: "More actions"
       ai_notice_sent: "AI notice: sent on %{date}"
       ai_notice_pending: "AI notice: not sent"
+      send_ai_notice: "Send AI notice to the group"
+      send_ai_notice_confirm: "Send the AI notice to %{name} on WhatsApp? The message goes to all members and cannot be undone."
       remove: "Remove from panel"
       remove_confirm: "Remove %{name} from the panel? It comes back on the next sync if you're still a member. This group's lists, templates and flows will be deleted too."
       leave: "Leave group on WhatsApp"
@@ -329,6 +331,8 @@
     leave:
       notice: "Left %{name}. No goodbyes, just how I like it."
       alert: "Couldn't leave the group: %{error}"
+    ai_notice:
+      notice: "AI notice queued. Reload to see the badge change."
     destroy:
       notice: "Took %{name} off the panel. It comes back on the next sync if you're still in it."
     leave_selected:
@@ -509,7 +513,7 @@
       body: "Body (use {{variable}} for placeholders)"
       detected: "Detected variables:"
       none_detected: "no variables detected"
-      builtin_html: "Automatic (filled in when sending): <code class=\"font-mono\">{{data}}</code> (dd/mm), <code class=\"font-mono\">{{mes}}</code> (month), <code class=\"font-mono\">{{mes_num}}</code>, <code class=\"font-mono\">{{mes_anterior}}</code> (last month)."
+      builtin_html: "Automatic (filled in when sending): <code class=\"font-mono\">{{data}}</code> (dd/mm), <code class=\"font-mono\">{{data+1}}</code> (today plus 1 day; use +2, +3…), <code class=\"font-mono\">{{mes}}</code> (month), <code class=\"font-mono\">{{mes_num}}</code>, <code class=\"font-mono\">{{mes_anterior}}</code> (last month)."
       mentions_html: "Mentions: <code class=\"font-mono\">@{{Name}}</code> or <code class=\"font-mono\">@{{5511999999999}}</code> mentions a person; <code class=\"font-mono\">@{{todos}}</code> pings every group member. Lists, variables and rules of %{group} (e.g. <code class=\"font-mono\">{{lista:mensal}}</code>, <code class=\"font-mono\">{{pix}}</code>, <code class=\"font-mono\">{{presenca}}</code>) are listed on the group page. In command flows: <code class=\"font-mono\">{{remetente}}</code> (sender) and <code class=\"font-mono\">{{argumento}}</code> (the text after the command)."
       preview: "Preview"
       active: "Active"
@@ -524,19 +528,19 @@
   assistant:
     title: "Chat with Claud.ia"
     open: "Talk to Claud.ia"
-    subtitle: "panel assistant, reluctantly"
+    subtitle: "panel assistant"
     context: "in group %{group}"
     reset: "New chat"
     reset_confirm: "Delete this chat? Unconfirmed proposals are discarded."
     loading: "Loading…"
-    typing: "Claud.ia is typing… no rush."
+    typing: "Claud.ia is typing…"
     placeholder: "E.g.: create a routine every Tuesday at 2pm with the attendance list"
     send: "Send"
     message_label: "Message to Claud.ia"
-    hello: "Ugh, hi. Ask how the panel works or tell me to create a template, a routine or a variable. I'll show it before saving."
-    no_key_html: "Ugh. No brain yet: the Anthropic key is missing. Put <code>ANTHROPIC_API_KEY</code> in <code>.env</code> and restart the panel."
-    api_error: "Ugh, can't think right now: %{error}"
-    refused: "Not doing that. Ask for something else."
+    hello: "Hi! Ask how the panel works or ask me to create a template, a routine or a variable. I'll show it before saving."
+    no_key_html: "I can't answer yet: the Anthropic key is missing. Put <code>ANTHROPIC_API_KEY</code> in <code>.env</code> and restart the panel."
+    api_error: "I couldn't answer right now: %{error}"
+    refused: "I can't do that. Can I help with something else?"
     confirm: "Confirm"
     cancel: "Cancel"
     open_group: "open in group"
@@ -550,17 +554,17 @@
         create_template: "new template \"%{name}\""
         create_flow: "new flow \"%{name}\""
         set_variable: "variable {{%{name}}}"
-      confirm_hint: "_Admin: reply *yes* to this message and I'll do it. Ugh._"
-      ai_notice: "Hi, I'm Claud.ia. This group uses a panel that records who confirmed attendance and who paid. When someone mentions me here, I answer using AI from Anthropic, a third-party company. To do that I send it the question and data from this group: participants' display names (never phone numbers), who is an admin, lists, attendance for the current round, payments, templates, flows and variable names (never their values, like the Pix key). I only answer when mentioned."
+      confirm_hint: "_Admin: reply *yes* to this message and I'll do it._"
+      ai_notice: "Hi, I'm Claud.ia, this group's assistant. When someone mentions me, I answer using AI from Anthropic, a third-party company, and to do that I send it the question and data from this group (never phone numbers or sensitive values, like the Pix key). I only answer when mentioned."
       result:
-        done: "Done: %{what}. You're welcome."
+        done: "Done: %{what}."
         failed: "Didn't work (%{what}): %{result}"
         pending: "Still pending: %{what}"
         cancelled: "Cancelled: %{what}"
-      admins_only: "%{command} is admins only. Ugh."
+      admins_only: "%{command} is for admins only."
     status:
       pending: "Waiting for you."
-      done: "Done. You're welcome."
+      done: "Done."
       failed: "Didn't work: %{result}"
       cancelled: "Cancelled. Great, less work."
   logs:
@@ -580,5 +584,5 @@
       resend: "Resend"
       empty: "Nothing sent yet. Peace."
     resend:
-      notice: "Resent. You're welcome."
+      notice: "Resent."
       alert: "Couldn't resend: %{error}"

@@ -39,6 +39,7 @@ Rails.application.routes.draw do
     end
     member do
       post :leave
+      post :ai_notice
       patch :variables
       patch :lists
     end

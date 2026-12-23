@@ -8,7 +8,7 @@ class GroupsController < ApplicationController
 
   def show
     @group = WhatsappGroup.includes(:member_lists, :group_rules).find(params[:id])
-    @participants = @group.group_participants.includes(:member_lists).order(:name)
+    @participants = @group.group_participants.includes(:member_lists).sort_by { |participant| GroupParticipant.sort_key(participant.label) }
     @templates = @group.templates.order(:name)
     @flows = @group.flows.order(:trigger, :name)
     @attendance_rule = @group.rule("attendance")
@@ -50,6 +50,12 @@ class GroupsController < ApplicationController
     redirect_to group_path(group, tab: "membros", anchor: "membros"), notice: t(".notice")
   rescue ActiveRecord::RecordInvalid => e
     redirect_to group_path(group, tab: "membros", anchor: "membros"), alert: t(".alert", error: e.message)
+  end
+
+  def ai_notice
+    group = WhatsappGroup.find(params[:id])
+    SendAiNoticeJob.perform_async(group.id) unless group.ai_notice_sent_at
+    redirect_to group_path(group), notice: t(".notice")
   end
 
   def leave
