@@ -1,6 +1,6 @@
 # Entrega uma mensagem já registrada em MessageLog (status pending): passa pelo SendGuard,
 # envia pelo wa-service e marca o log. Usado pelos agendamentos e pelas regras de grupo.
-# origem (tracking-plan): rotina, comando, executar_agora ou reenvio; nil nas respostas da Cynth.ia.
+# origem (tracking-plan): rotina, comando, executar_agora ou reenvio; nil nas respostas da Claud.ia.
 class DeliverMessageJob
   include Sidekiq::Job
 

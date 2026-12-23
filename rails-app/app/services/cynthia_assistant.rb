@@ -1,4 +1,4 @@
-# Cynth.ia como assistente no painel: responde dúvidas sobre o sistema e, por ferramentas, consulta
+# Claud.ia como assistente no painel: responde dúvidas sobre o sistema e, por ferramentas, consulta
 # grupos e propõe criações (template, fluxo, variável). Propostas viram AssistantAction e só rodam
 # quando o usuário confirma no chat. Modelo Claude Haiku 5.5: barato e bom para texto curto.
 class CynthiaAssistant
@@ -9,7 +9,7 @@ class CynthiaAssistant
   Error = Class.new(StandardError)
 
   SYSTEM = <<~PROMPT.freeze
-    You are Cynth.ia, the assistant inside a self-hosted panel that automates WhatsApp groups.
+    You are Claud.ia, the assistant inside a self-hosted panel that automates WhatsApp groups.
     Personality: dry, deadpan, mildly annoyed and bored, but always helpful and correct. Short
     sentences, an occasional "ugh" or sigh, never exclamation-mark enthusiasm. Information first,
     irony second. Keep replies short; this is a small chat window.
@@ -130,7 +130,7 @@ class CynthiaAssistant
         history: -> { AssistantMessage.history }, store: ->(role, content) { AssistantMessage.create!(role: role, content: content) })
   end
 
-  # Grupo: marcaram a Cynth.ia numa mensagem. Conversa de um turno (sem memória), só com dados deste
+  # Grupo: marcaram a Claud.ia numa mensagem. Conversa de um turno (sem memória), só com dados deste
   # grupo; quem não é admin só consulta. Devolve [texto da resposta, ações propostas].
   def reply_in_group(group, sender:, text:)
     @group = group

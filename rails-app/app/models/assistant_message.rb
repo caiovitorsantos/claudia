@@ -1,4 +1,4 @@
-# Um turno da conversa com a Cynth.ia, guardado como os blocos da API (inclusive os de
+# Um turno da conversa com a Claud.ia, guardado como os blocos da API (inclusive os de
 # pensamento, que precisam voltar intactos). "Nova conversa" apaga tudo; AssistantRetentionJob apaga após 30 dias.
 class AssistantMessage < ApplicationRecord
   ROLES = %w[user assistant].freeze

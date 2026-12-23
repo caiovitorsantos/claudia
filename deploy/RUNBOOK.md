@@ -1,4 +1,4 @@
-# Deploy do Cynthia: runbook
+# Deploy da Claudia: runbook
 
 Uma VPS com Docker Compose. Caddy na frente (TLS automático), Rails, Sidekiq, serviço do WhatsApp,
 Postgres e Redis na rede interna. Decisão e alternativas: `docs/adr/010-deploy-vps-compose-operado.md`.

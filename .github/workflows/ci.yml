@@ -63,7 +63,7 @@ jobs:
         ports: [ "5432:5432" ]
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
-      # SendGuard e os tetos da Cynth.ia usam o Redis de verdade nos specs.
+      # SendGuard e os tetos da Claud.ia usam o Redis de verdade nos specs.
       redis:
         image: redis:7
         ports: [ "6379:6379" ]

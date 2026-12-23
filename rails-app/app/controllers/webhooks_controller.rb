@@ -1,5 +1,5 @@
 # Eventos do wa-service: comandos disparam os fluxos de comando do grupo (os que mexem em dados só
-# para admins), menções à Cynth.ia viram resposta dela no grupo, e reações, respostas e listas
+# para admins), menções à Claud.ia viram resposta dela no grupo, e reações, respostas e listas
 # coladas vão para as regras do grupo. Autenticado pelo INTERNAL_API_TOKEN.
 class WebhooksController < ActionController::API
   before_action :authenticate

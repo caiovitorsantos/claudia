@@ -1,4 +1,4 @@
-// Chat da Cynth.ia no painel contra a Anthropic falsa do fake-wa (RF-23, RF-24, RF-29, TM-01, TM-22, A22-A24).
+// Chat da Claud.ia no painel contra a Anthropic falsa do fake-wa (RF-23, RF-24, RF-29, TM-01, TM-22, A22-A24).
 import { test, expect } from "@playwright/test";
 import { login, groupId, waReset, waLog, anthropicQueue, piiIn, axe } from "./support/helpers";
 import { rails } from "./support/stack";
@@ -11,8 +11,8 @@ test("chat do painel: pergunta, proposta confirmada, erro da API e nova conversa
   const id = await groupId(page, "e2e-volei");
   await page.goto(`/groups/${id}`);
 
-  const launcher = page.getByRole("button", { name: "Falar com a Cynth.ia" });
-  const panel = page.getByRole("dialog", { name: /Cynth\.ia/ });
+  const launcher = page.getByRole("button", { name: "Falar com a Claud.ia" });
+  const panel = page.getByRole("dialog", { name: /Claud\.ia/ });
   const input = page.getByRole("textbox", { name: /mensagem/i });
   await launcher.click();
 
@@ -38,7 +38,7 @@ test("chat do painel: pergunta, proposta confirmada, erro da API e nova conversa
 
   await test.step("a conversa persiste entre páginas (RF-23)", async () => {
     await page.goto("/logs");
-    await page.getByRole("button", { name: "Falar com a Cynth.ia" }).click();
+    await page.getByRole("button", { name: "Falar com a Claud.ia" }).click();
     await expect(page.locator("#assistant_conversation")).toContainText("Cria a variável e2e_var");
     await expect(page.locator("#assistant-panel header p")).not.toContainText("e2e-volei"); // sem grupo aberto, cabeçalho sem grupo
     await page.goto(`/groups/${id}`);

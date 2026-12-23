@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="rails-app/app/assets/images/cynthia.png" alt="Cynth.ia, administradora de grupos em pixel art, entediada digitando na frente de um computador que diz UGH" width="360">
+  <img src="rails-app/app/assets/images/claudia.png" alt="Claud.ia, administradora de grupos em pixel art, entediada digitando na frente de um computador que diz UGH" width="360">
 </p>
 
-# Cynth.ia
+# Claud.ia
 
-**A Cynth.ia é a administradora de grupos de WhatsApp que faz o trabalho chato. De má vontade, mas
+**A Claud.ia é a administradora de grupos de WhatsApp que faz o trabalho chato. De má vontade, mas
 faz.** Ela é a "síndica" que todo grupo tem, só que automática, entediada e de óculos.
 
 **A voz dela.** Seca, irônica e entediada, mas sempre resolve: frases curtas, suspiros, um "uau" sem
@@ -56,7 +56,7 @@ mensalistas marcados, as reações viram confirmações, um lembrete marca quem 
   **responsiva** (no celular, tabelas viram cartões), no tema escuro do WhatsApp.
 - **Português, inglês e espanhol**: o painel segue o idioma do navegador e pode ser trocado no
   cabeçalho (PT · EN · ES) ou no modal da conta. Cada grupo tem também o idioma das mensagens que a
-  Cynth.ia gera sozinha (nomes de mês e assinatura padrão).
+  Claud.ia gera sozinha (nomes de mês e assinatura padrão).
 
 **Por grupo** (tudo fica na página do grupo, e cada grupo configura do seu jeito)
 
@@ -76,7 +76,7 @@ mensalistas marcados, as reações viram confirmações, um lembrete marca quem 
 
 **Página inicial** (para quem não está logado)
 
-<img src="docs/screenshots/home.png" alt="Página inicial da Cynth.ia" width="600">
+<img src="docs/screenshots/home.png" alt="Página inicial da Claud.ia" width="600">
 
 | Login | Conta (status do WhatsApp e sair) |
 |---|---|
@@ -310,7 +310,7 @@ texto de lista vazia valem para todas as listas do grupo.
 | `{{mencoes:mensal}}` | `1. @Adriana`<br>`2. @Bruno` (notifica) |
 
 Em **Variáveis**, guarde pares nome → valor (ex.: `pix`), usados como `{{pix}}`. Ali também ficam a
-assinatura da Cynth.ia e o **idioma das mensagens no grupo**, que vale para `{{mes}}`/`{{mes_anterior}}`
+assinatura da Claud.ia e o **idioma das mensagens no grupo**, que vale para `{{mes}}`/`{{mes_anterior}}`
 e para a assinatura padrão. Os nomes das variáveis (`{{presenca}}`, `{{remetente}}` etc.) são os mesmos
 em qualquer idioma.
 
@@ -349,7 +349,7 @@ Passos disponíveis:
 
 Mensagens de fluxos de comando saem com a assinatura do grupo no fim, para o grupo saber que quem
 respondeu foi a assistente. Várias opções separadas por `|` são sorteadas a cada mensagem; o padrão é
-`_😒 Cynth.ia_ | _— Cynth.ia, contra a vontade_ | _Cynth.ia. De nada, eu acho._ | _ugh. — Cynth.ia_`.
+`_😒 Claud.ia_ | _— Claud.ia, contra a vontade_ | _Claud.ia. De nada, eu acho._ | _ugh. — Claud.ia_`.
 Cada grupo muda o texto na aba Variáveis; vazio não assina. Rotinas saem sem assinatura.
 
 Os passos rodam em ordem, então um template enviado depois de "Pôr na lista" já sai com a lista
@@ -413,7 +413,7 @@ grupo (a cópia é reconhecida pela primeira linha). Também dá para marcar ou 
 nunca volta sozinho, então cópias antigas não desfazem nada. Nomes com 💰 que não batem com ninguém
 aparecem como "não reconhecidos".
 
-### 6. Chat com a Cynth.ia
+### 6. Chat com a Claud.ia
 
 O botão com o rosto dela, no canto do painel, abre um chat. Ela tira dúvidas sobre o sistema e, se você
 pedir ("cria uma rotina toda terça às 14h com a lista de presença no vôlei"), consulta o grupo e
@@ -425,7 +425,7 @@ em console.anthropic.com, coloque em `ANTHROPIC_API_KEY` no `.env` e reinicie o 
 de um workspace (a API avisa "not scoped to a workspace"), informe também `ANTHROPIC_WORKSPACE_ID`. Sem a chave, o
 chat avisa que falta. A conversa fica no banco; "Nova conversa" apaga o histórico.
 
-**No grupo.** Marque a Cynth.ia numa mensagem (`@Cynth.ia quem confirmou hoje?`) e ela responde ali
+**No grupo.** Marque a Claud.ia numa mensagem (`@Claud.ia quem confirmou hoje?`) e ela responde ali
 mesmo, marcando quem perguntou. No grupo ela só enxerga aquele grupo: presença da rodada, quem deve na
 cobrança, listas, templates, fluxos e como usar os comandos.
 

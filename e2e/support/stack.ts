@@ -40,7 +40,7 @@ export async function wa(action: "stop" | "start") {
   }
 }
 
-// Zera os tetos da Cynth.ia (cynthia:*, inclusive o diário de 15) e a janela do SendGuard entre execuções.
+// Zera os tetos da Claud.ia (cynthia:*, inclusive o diário de 15) e a janela do SendGuard entre execuções.
 export function resetCounters() {
   execFileSync("docker", ["compose", "-p", PROJECT, "exec", "-T", "redis", "sh", "-c",
     "redis-cli --scan --pattern 'cynthia:*' | xargs -r redis-cli del >/dev/null; redis-cli del wa_scheduler:send_throttle >/dev/null"]);

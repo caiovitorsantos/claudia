@@ -15,7 +15,7 @@ Rails.application.configure do
   ENV["ADMIN_PASSWORD"] ||= "test-admin-password"
   ENV["INTERNAL_API_TOKEN"] ||= "test-internal-token"
   ENV["WA_SERVICE_URL"] ||= "http://wa.test:3001"
-  # A chave real do .env nunca vale em teste: cada spec que precisa da Cynth.ia liga uma fictícia.
+  # A chave real do .env nunca vale em teste: cada spec que precisa da Claud.ia liga uma fictícia.
   ENV.delete("ANTHROPIC_API_KEY")
   # Idem a URL da Anthropic falsa do e2e/.env.e2e: os specs interceptam api.anthropic.com com o WebMock.
   ENV.delete("ANTHROPIC_BASE_URL")

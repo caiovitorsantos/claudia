@@ -40,7 +40,7 @@ RSpec.describe GroupAssistantJob do
     peek = [ { type: "tool_use", id: "t1", name: "get_group", input: { group_id: other.id } } ]
     stub_request(:post, api).to_return(api_response(peek, "tool_use"), api_response([ { type: "text", text: "Ugh. Confirmaram 0." } ], "end_turn"))
 
-    mention("2@lid", "@cynthia quem confirmou?")
+    mention("2@lid", "@claudia quem confirmou?")
 
     first, second = requests
     expect(first["tools"].map { |tool| tool["name"] }).to eq(%w[get_group])
@@ -57,7 +57,7 @@ RSpec.describe GroupAssistantJob do
     proposal = [ { type: "tool_use", id: "t1", name: "propose_variable", input: { group_id: other.id, name: "pix", value: "volei@x" } } ]
     stub_request(:post, api).to_return(api_response(proposal, "tool_use"), api_response([ { type: "text", text: "Propus." } ], "end_turn"))
 
-    mention("1@lid", "@cynthia troca o pix pra volei@x")
+    mention("1@lid", "@claudia troca o pix pra volei@x")
 
     action = AssistantAction.sole
     expect(action).to have_attributes(channel: "group", status: "pending", message_log: MessageLog.last)
@@ -71,7 +71,7 @@ RSpec.describe GroupAssistantJob do
     stub_const("GroupAssistantJob::HOURLY_LIMIT", 1)
     stub_request(:post, api).to_return(api_response([ { type: "text", text: "oi" } ], "end_turn"))
 
-    2.times { mention("2@lid", "@cynthia oi") }
+    2.times { mention("2@lid", "@claudia oi") }
 
     expect(requests.size).to eq(1)
   end
@@ -81,7 +81,7 @@ RSpec.describe GroupAssistantJob do
       api_stub = stub_request(:post, api)
       stub_request(:post, wa_send).to_return(status: 503)
 
-      mention("2@lid", "@cynthia oi")
+      mention("2@lid", "@claudia oi")
 
       expect(api_stub).not_to have_been_requested
       notice = MessageLog.sole
@@ -95,7 +95,7 @@ RSpec.describe GroupAssistantJob do
       Sidekiq.redis { |redis| redis.call("SET", "cynthia:notice:#{group.id}", "1") }
       api_stub = stub_request(:post, api)
 
-      mention("2@lid", "@cynthia oi")
+      mention("2@lid", "@claudia oi")
 
       expect(MessageLog.count).to eq(0)
       expect(api_stub).not_to have_been_requested
@@ -106,11 +106,11 @@ RSpec.describe GroupAssistantJob do
       stub_request(:post, api).to_return(api_response([ { type: "text", text: "oi" } ], "end_turn"))
       group.update!(locale: "en")
 
-      mention("2@lid", "@cynthia oi")
+      mention("2@lid", "@claudia oi")
       expect(group.ai_notice_sent_at).to be_present
       expect(MessageLog.find_by(kind: "ai_notice").rendered_body).to include("Anthropic", "never phone numbers")
 
-      mention("2@lid", "@cynthia de novo")
+      mention("2@lid", "@claudia de novo")
 
       expect(wa).to have_been_requested.once
       expect(MessageLog.where(kind: "ai_notice").count).to eq(1)
@@ -120,7 +120,7 @@ RSpec.describe GroupAssistantJob do
     it "sem chave, nem aviso nem resposta" do
       ENV["ANTHROPIC_API_KEY"] = nil
 
-      mention("2@lid", "@cynthia oi")
+      mention("2@lid", "@claudia oi")
 
       expect(MessageLog.count).to eq(0)
     end
@@ -175,8 +175,8 @@ RSpec.describe GroupAssistantJob do
       stub_const("GroupAssistantJob::PERSON_HOURLY_LIMIT", 1)
       stub_const("GroupAssistantJob::DAILY_LIMIT", 2)
 
-      3.times { mention("2@lid", "@cynthia oi") }
-      mention("1@lid", "@cynthia oi")
+      3.times { mention("2@lid", "@claudia oi") }
+      mention("1@lid", "@claudia oi")
 
       expect(requests.size).to eq(2)
     end
@@ -186,7 +186,7 @@ RSpec.describe GroupAssistantJob do
       MessageLog.create!(group_jid: other.jid, kind: MessageLog::AI_NOTICE, rendered_body: "aviso", status: "sent", sent_at: 1.day.ago)
       GroupParticipant.create!(whatsapp_group: other, jid: "3@lid", phone_number: "3", name: "Ana")
 
-      mention("2@lid", "@cynthia oi")
+      mention("2@lid", "@claudia oi")
       described_class.new.perform(other.id, { "participant_jid" => "3@lid", "push_name" => nil, "text" => "oi" })
 
       expect(requests.size).to eq(1)
@@ -214,7 +214,7 @@ RSpec.describe GroupAssistantJob do
               { type: "tool_use", id: "t4", name: "instance_variable_get", input: {} } ]
     stub_request(:post, api).to_return(api_response(calls, "tool_use"), api_response([ { type: "text", text: "ok" } ], "end_turn"))
 
-    mention("2@lid", "@cynthia troca o pix")
+    mention("2@lid", "@claudia troca o pix")
 
     expect(AssistantAction.count).to eq(0)
     results = requests.last["messages"][2]["content"]

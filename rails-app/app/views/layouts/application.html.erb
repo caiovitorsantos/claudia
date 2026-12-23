@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || "Cynth.ia" %></title>
+    <title><%= content_for(:title) || "Claud.ia" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Cynth.ia">
+    <meta name="application-name" content="Claud.ia">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <link rel="icon" href="/favicon-32.png?v=cynthia-arte" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=cynthia-arte">
+    <link rel="icon" href="/favicon-32.png?v=claudia-arte" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=claudia-arte">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
@@ -24,7 +24,7 @@
         <div class="flex items-center gap-3 pt-4 <%= logged_in? ? "pb-2" : "pb-4" %>">
           <%= link_to (logged_in? ? groups_path : root_path), class: "flex items-center gap-3 min-w-0" do %>
             <%= render "layouts/face", size: 40, class: "w-10 h-10" %>
-            <span class="text-lg sm:text-xl font-semibold truncate">Cynth<span class="text-wa-green">.ia</span></span>
+            <span class="text-lg sm:text-xl font-semibold truncate">Claud<span class="text-wa-green">.ia</span></span>
           <% end %>
           <% if logged_in? %>
             <div class="ml-auto" data-controller="dialog">
@@ -57,7 +57,7 @@
     </header>
 
     <main class="container mx-auto mt-6 sm:mt-8 px-4 sm:px-5 pb-16">
-      <%# Avisos como mensagem da Cynth.ia: balão flutuante no canto (não empurra o conteúdo) que some sozinho. %>
+      <%# Avisos como mensagem da Claud.ia: balão flutuante no canto (não empurra o conteúdo) que some sozinho. %>
       <div class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-[min(28rem,calc(100vw-6rem))]" aria-live="polite">
         <% { notice => [ "bg-wa-raised", 6000 ], alert => [ "bg-red-950/90 text-red-100", 12000 ] }.each do |message, (bubble, duration)| %>
           <% next if message.blank? %>
@@ -65,7 +65,7 @@
                data-controller="toast" data-toast-duration-value="<%= duration %>">
             <%= render "layouts/face", size: 36, class: "w-9 h-9 rounded-full bg-wa-raised shrink-0" %>
             <div class="<%= bubble %> rounded-lg rounded-tl-none px-3 py-2 text-sm border border-wa-line flex items-start gap-3">
-              <p><span class="block text-xs font-medium text-wa-green">Cynth.ia</span><%= message %></p>
+              <p><span class="block text-xs font-medium text-wa-green">Claud.ia</span><%= message %></p>
               <button type="button" data-action="toast#close" aria-label="<%= t("layouts.account.close") %>" class="text-wa-muted hover:text-wa-text leading-none text-lg cursor-pointer">×</button>
             </div>
           </div>

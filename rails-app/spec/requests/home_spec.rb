@@ -1,11 +1,11 @@
 require "rails_helper"
 
 RSpec.describe "Página inicial", type: :request do
-  it "apresenta a Cynth.ia para quem não está logado" do
+  it "apresenta a Claud.ia para quem não está logado" do
     get root_path
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("cuida do seu grupo", "cynthia-", "Entrar no painel", "Como funciona")
+    expect(response.body).to include("cuida do seu grupo", "claudia-", "Entrar no painel", "Como funciona")
   end
 
   it "manda quem está logado direto para os grupos" do

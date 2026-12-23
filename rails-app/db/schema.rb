@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_31_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -171,7 +171,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_31_150000) do
     t.string "locale", default: "pt-BR", null: false
     t.string "name"
     t.integer "participants_count"
-    t.string "signature", default: "_😒 Cynth.ia_ | _— Cynth.ia, contra a vontade_ | _Cynth.ia. De nada, eu acho._ | _ugh. — Cynth.ia_", null: false
+    t.string "signature", default: "_😒 Claud.ia_ | _— Claud.ia, contra a vontade_ | _Claud.ia. De nada, eu acho._ | _ugh. — Claud.ia_", null: false
     t.datetime "synced_at"
     t.datetime "updated_at", null: false
     t.jsonb "variables", default: {}, null: false

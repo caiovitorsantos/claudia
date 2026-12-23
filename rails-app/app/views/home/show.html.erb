@@ -17,8 +17,8 @@
   <div class="order-1 md:order-2 flex justify-center">
     <%# RNF-02: WebP (25 KB) com PNG de reserva; é o LCP da página, então carrega com prioridade alta. %>
     <picture>
-      <source srcset="<%= image_path "cynthia.webp" %>" type="image/webp">
-      <%= image_tag "cynthia.png", alt: t(".art_alt"), width: 534, height: 486, fetchpriority: "high",
+      <source srcset="<%= image_path "claudia.webp" %>" type="image/webp">
+      <%= image_tag "claudia.png", alt: t(".art_alt"), width: 534, height: 486, fetchpriority: "high",
             class: "w-[420px] max-w-full h-auto drop-shadow-[0_0_40px_rgba(0,168,132,0.25)]" %>
     </picture>
   </div>
@@ -37,10 +37,10 @@
     <div class="bg-wa-chat p-4 space-y-2">
       <div class="flex justify-start"><div class="<%= bubble %> bg-wa-raised"><span class="block text-xs font-medium text-pink-300">Bruno</span><%= t(".chat.list_command") %></div></div>
       <div class="flex justify-start">
-        <div class="<%= bubble %> bg-wa-raised"><span class="block text-xs font-medium text-wa-green">Cynth.ia</span><%= t(".chat.list_reply_html") %></div>
+        <div class="<%= bubble %> bg-wa-raised"><span class="block text-xs font-medium text-wa-green">Claud.ia</span><%= t(".chat.list_reply_html") %></div>
       </div>
       <div class="flex justify-start"><div class="<%= bubble %> bg-wa-raised"><span class="block text-xs font-medium text-amber-300">Diego</span><%= t(".chat.wait_command") %></div></div>
-      <div class="flex justify-start"><div class="<%= bubble %> bg-wa-raised"><span class="block text-xs font-medium text-wa-green">Cynth.ia</span><%= t(".chat.wait_reply_html") %></div></div>
+      <div class="flex justify-start"><div class="<%= bubble %> bg-wa-raised"><span class="block text-xs font-medium text-wa-green">Claud.ia</span><%= t(".chat.wait_reply_html") %></div></div>
       <div class="flex justify-end"><div class="<%= bubble %> bg-wa-bubble"><%= t(".chat.thanks") %></div></div>
       <p class="text-center text-xs text-wa-muted pt-1"><%= t(".chat.seen") %></p>
     </div>
