@@ -264,8 +264,8 @@ O `SendGuard` bloqueia o envio antes de chegar ao WhatsApp:
 ### Passo a passo
 
 ```bash
-git clone git@github.com:caiovitorsantos/cynthia.git
-cd cynthia
+git clone git@github.com:caiovitorsantos/claudia.git
+cd claudia
 cp .env.example .env
 ```
 
