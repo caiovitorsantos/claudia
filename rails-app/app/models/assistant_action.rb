@@ -1,4 +1,4 @@
-# Ação que a Cynth.ia propôs no chat (criar template, criar fluxo, definir variável). Só roda
+# Ação que a Claud.ia propôs no chat (criar template, criar fluxo, definir variável). Só roda
 # quando o usuário confirma, passando pelas mesmas validações do painel.
 class AssistantAction < ApplicationRecord
   KINDS = %w[create_template create_flow set_variable].freeze
@@ -17,7 +17,7 @@ class AssistantAction < ApplicationRecord
   scope :panel, -> { where(channel: "panel") }
   scope :unreported, -> { panel.where(reported: false).where.not(status: "pending") }
 
-  # Admin respondeu "sim" citando a mensagem da Cynth.ia com propostas: executa e responde no grupo.
+  # Admin respondeu "sim" citando a mensagem da Claud.ia com propostas: executa e responde no grupo.
   # Devolve true se a resposta era para ela (para não cair em outras regras).
   def self.confirm_from_group_reply(group, event)
     log = MessageLog.find_by(wa_message_id: event[:message_id], group_jid: group.jid)
@@ -81,7 +81,7 @@ class AssistantAction < ApplicationRecord
     update!(status: "cancelled") if pending?
   end
 
-  # Como a Cynth.ia fica sabendo do desfecho no turno seguinte.
+  # Como a Claud.ia fica sabendo do desfecho no turno seguinte.
   def note
     "#{NOTE_PREFIX} #{kind} ##{id}: #{status}#{" (#{result})" if result.present?}"
   end

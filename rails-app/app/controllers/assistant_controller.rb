@@ -1,4 +1,4 @@
-# Chat com a Cynth.ia no painel (canto da tela). A conversa é única para o admin.
+# Chat com a Claud.ia no painel (canto da tela). A conversa é única para o admin.
 class AssistantController < ApplicationController
   def show
     render layout: false

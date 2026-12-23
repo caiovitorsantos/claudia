@@ -47,7 +47,7 @@ RSpec.describe "Webhooks", type: :request do
     expect(response).to have_http_status(:no_content)
   end
 
-  describe "grupo com Cynth.ia" do
+  describe "grupo com Claud.ia" do
     let(:group) { WhatsappGroup.create!(jid: "g1@g.us", name: "Vôlei") }
     let(:token) { { "Authorization" => ENV.fetch("INTERNAL_API_TOKEN") } }
     let!(:admin) { GroupParticipant.create!(whatsapp_group: group, jid: "9@lid", phone_number: "9", admin: true) }
@@ -58,9 +58,9 @@ RSpec.describe "Webhooks", type: :request do
 
     it "menção vira resposta dela em segundo plano" do
       group
-      expect(GroupAssistantJob).to receive(:perform_async).with(group.id, include("text" => "@cynthia oi", "participant_jid" => "1@lid"))
+      expect(GroupAssistantJob).to receive(:perform_async).with(group.id, include("text" => "@claudia oi", "participant_jid" => "1@lid"))
 
-      send_event("mention", "@cynthia oi")
+      send_event("mention", "@claudia oi")
     end
 
     it "comandos que mexem em dados só rodam para admin; os de consulta, para todos" do

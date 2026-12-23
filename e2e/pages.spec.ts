@@ -75,13 +75,13 @@ for (const width of [1280, 390]) {
       await expect(page.locator("table.table-cards thead")).toBeHidden();
     }
 
-    // Chat da Cynth.ia (A21-A23): botão com aria-expanded, Enter abre e foca o campo rotulado, Esc fecha e devolve o foco.
+    // Chat da Claud.ia (A21-A23): botão com aria-expanded, Enter abre e foca o campo rotulado, Esc fecha e devolve o foco.
     await page.goto(`/groups/${id}`);
-    const launcher = page.getByRole("button", { name: "Falar com a Cynth.ia" });
+    const launcher = page.getByRole("button", { name: "Falar com a Claud.ia" });
     await expect(launcher).toHaveAttribute("aria-expanded", "false");
     await launcher.focus();
     await page.keyboard.press("Enter");
-    const panel = page.getByRole("dialog", { name: /Cynth\.ia/ });
+    const panel = page.getByRole("dialog", { name: /Claud\.ia/ });
     await expect(panel).toBeVisible();
     await expect(launcher).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByRole("textbox", { name: /mensagem|message/i })).toBeFocused();

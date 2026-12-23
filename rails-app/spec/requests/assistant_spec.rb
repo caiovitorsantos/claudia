@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe "Chat da Cynth.ia", type: :request do
+RSpec.describe "Chat da Claud.ia", type: :request do
   let(:group) { WhatsappGroup.create!(jid: "g1@g.us", name: "Vôlei") }
 
   before { post login_path, params: { username: ENV.fetch("ADMIN_USERNAME", "admin"), password: ENV.fetch("ADMIN_PASSWORD") } }

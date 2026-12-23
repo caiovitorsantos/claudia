@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Chat da Cynth.ia: abre/fecha como diálogo não modal, mostra "digitando…" enquanto espera,
+// Chat da Claud.ia: abre/fecha como diálogo não modal, mostra "digitando…" enquanto espera,
 // Enter envia, rola para o fim e anuncia resposta, erro e desfecho de proposta no leitor de tela.
 export default class extends Controller {
   static targets = ["panel", "scroll", "input", "typing", "status", "launcher", "outcome"]
@@ -53,7 +53,7 @@ export default class extends Controller {
     this.inputTarget.focus()
   }
 
-  // A22: a conversa é reescrita inteira a cada turno; anuncia só o último balão da Cynth.ia (ou o erro).
+  // A22: a conversa é reescrita inteira a cada turno; anuncia só o último balão da Claud.ia (ou o erro).
   contentChanged() {
     this.scrollDown()
     if (!this.awaitingReply) return

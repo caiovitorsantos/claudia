@@ -1,4 +1,4 @@
-# TM-11 (T8): o chat da Cynth.ia (painel) e as propostas guardam por 30 dias (decisão do humano, 2026-10-31).
+# TM-11 (T8): o chat da Claud.ia (painel) e as propostas guardam por 30 dias (decisão do humano, 2026-10-31).
 # O histórico é cortado num turno do usuário com texto, para a conversa que sobra não começar num
 # tool_result órfão (a API recusaria).
 class AssistantRetentionJob

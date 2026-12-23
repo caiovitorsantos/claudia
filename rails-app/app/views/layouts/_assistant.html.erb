@@ -1,4 +1,4 @@
-<%# Chat flutuante com a Cynth.ia (só logado). Sabe o grupo aberto na página, se houver. %>
+<%# Chat flutuante com a Claud.ia (só logado). Sabe o grupo aberto na página, se houver. %>
 <%# Diálogo não modal (A23): a página continua usável com o chat aberto; Esc fecha e o foco volta ao botão. %>
 <div data-controller="assistant" class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
   <section id="assistant-panel" data-assistant-target="panel" hidden role="dialog" aria-modal="false" aria-label="<%= t("assistant.title") %>"
@@ -7,7 +7,7 @@
     <header class="flex items-center gap-2 px-3 py-2 bg-wa-header border-b border-wa-line">
       <%= render "layouts/face", size: 32, loading: "lazy", class: "w-8 h-8 rounded-full" %>
       <div class="min-w-0">
-        <h2 class="text-sm font-semibold">Cynth.ia</h2>
+        <h2 class="text-sm font-semibold">Claud.ia</h2>
         <p class="text-xs text-wa-muted truncate"><%= @group ? t("assistant.context", group: @group.name) : t("assistant.subtitle") %></p>
       </div>
       <%= button_to t("assistant.reset"), assistant_path, method: :delete, form: { class: "ml-auto shrink-0", data: { turbo_confirm: t("assistant.reset_confirm") } },

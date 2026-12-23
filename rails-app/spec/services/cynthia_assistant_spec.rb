@@ -96,7 +96,7 @@ RSpec.describe CynthiaAssistant do
     ENV.delete("ANTHROPIC_WORKSPACE_ID")
   end
 
-  it "erros da API viram mensagem da Cynth.ia" do
+  it "erros da API viram mensagem da Claud.ia" do
     stub_request(:post, api).to_return(status: 401, headers: { "Content-Type" => "application/json" },
                                        body: { type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } }.to_json)
 

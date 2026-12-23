@@ -49,7 +49,7 @@ http.createServer(async (req, res) => {
     const next = replies.shift();
     if (next?.error) return json(res, next.error, { type: "error", error: { type: "invalid_request_error", message: "e2e: erro da API" } });
     if (next?.tool_use) return json(res, 200, message([{ type: "tool_use", id: `toolu_e2e_${anthropic.length}`, name: next.tool_use.name, input: next.tool_use.input }], "tool_use"));
-    return json(res, 200, message([{ type: "text", text: next?.text ?? "e2e: resposta da Cynth.ia" }], "end_turn"));
+    return json(res, 200, message([{ type: "text", text: next?.text ?? "e2e: resposta da Claud.ia" }], "end_turn"));
   }
 
   if (url.pathname === "/health") return json(res, 200, { status: state, connected: state === "connected" });

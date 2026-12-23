@@ -1,4 +1,4 @@
-# Marcaram a Cynth.ia numa mensagem do grupo: ela responde ali mesmo, marcando quem perguntou.
+# Marcaram a Claud.ia numa mensagem do grupo: ela responde ali mesmo, marcando quem perguntou.
 # Propostas (só de admins) vão com a prévia completa e esperam um admin responder "sim".
 # Antes da primeira chamada à Anthropic com dados do grupo, sai o aviso único de IA de terceiro (RF-28).
 class GroupAssistantJob
@@ -7,11 +7,11 @@ class GroupAssistantJob
   # Sem retry: repetir uma resposta no grupo é pior do que não responder.
   sidekiq_options retry: false
 
-  # Tetos (T6, WHA-14). A cota do SendGuard é 50 envios/dia para tudo; a Cynth.ia fica com no máximo
+  # Tetos (T6, WHA-14). A cota do SendGuard é 50 envios/dia para tudo; a Claud.ia fica com no máximo
   # DAILY_LIMIT deles (aviso incluído), sobrando 35 para rotinas e lembretes. Quem passa do teto: silêncio.
   PERSON_HOURLY_LIMIT = 3   # por pessoa, por grupo, por hora
   HOURLY_LIMIT = 20         # por grupo, por hora
-  DAILY_LIMIT = 15          # todas as respostas da Cynth.ia no dia, todos os grupos
+  DAILY_LIMIT = 15          # todas as respostas da Claud.ia no dia, todos os grupos
 
   def perform(group_id, event)
     group = WhatsappGroup.find(group_id)

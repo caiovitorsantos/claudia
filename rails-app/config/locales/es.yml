@@ -1,4 +1,4 @@
-# Traduções do painel e da Cynth.ia. Ao mudar uma chave aqui, mude também nos outros idiomas (spec/i18n_spec.rb confere).
+# Traduções do painel e da Claud.ia. Ao mudar uma chave aqui, mude também nos outros idiomas (spec/i18n_spec.rb confere).
 "es":
   date:
     formats:
@@ -100,7 +100,7 @@
             base:
               used_by_flows: "usada por los flujos: %{flows}"
   cynthia:
-    signature: "_Cynth.ia_ | _— Cynth.ia 😊_ | _Para lo que necesites, avisa. — Cynth.ia_ | _¡Hasta la próxima! — Cynth.ia_"
+    signature: "_Claud.ia_ | _— Claud.ia 😊_ | _Para lo que necesites, avisa. — Claud.ia_ | _¡Hasta la próxima! — Claud.ia_"
   locales:
     label: "Idioma"
     "pt-BR": "Português"
@@ -165,24 +165,24 @@
       alert: "No pude desconectar: %{error}. Clásico."
   home:
     show:
-      page_title: "Cynth.ia · la administradora de tu grupo"
+      page_title: "Claud.ia · la administradora de tu grupo"
       kicker: "Automatización de grupos de WhatsApp"
-      headline_html: "Cynth<span class=\"text-wa-green\">.ia</span> se encarga de tu grupo."
+      headline_html: "Claud<span class=\"text-wa-green\">.ia</span> se encarga de tu grupo."
       subheadline: "A regañadientes, pero lo hace."
-      intro: "Lista de asistencia, quién confirmó, quién desapareció, quién no pagó, recordatorios a tiempo. Todo lo que el admin del grupo hace a mano, Cynth.ia lo hace sola. Solo se queja un poco."
+      intro: "Lista de asistencia, quién confirmó, quién desapareció, quién no pagó, recordatorios a tiempo. Todo lo que el admin del grupo hace a mano, Claud.ia lo hace sola. Solo se queja un poco."
       cta: "Entrar al panel"
       how_link: "Cómo funciona ↓"
-      art_alt: "Cynth.ia, administradora de grupos en pixel art, aburrida tecleando frente a una computadora que dice UGH"
+      art_alt: "Claud.ia, administradora de grupos en pixel art, aburrida tecleando frente a una computadora que dice UGH"
       chat:
         title: "Mientras tanto, en el grupo de vóley…"
         group: "Vóley del Martes"
         members: "Adriana, Bruno, Carla, tú…"
         list_command: "!lista"
-        list_reply_html: "<strong>ASISTENCIA 21/10</strong>\n\n1. Adriana ✅\n2. Bruno ❌\n3. Carla ✅\n4. Diego\n\n<strong>Sueltos</strong>\n1. Pedro\n\n<em>😒 Cynth.ia</em>"
+        list_reply_html: "<strong>ASISTENCIA 21/10</strong>\n\n1. Adriana ✅\n2. Bruno ❌\n3. Carla ✅\n4. Diego\n\n<strong>Sueltos</strong>\n1. Pedro\n\n<em>😒 Claud.ia</em>"
         wait_command: "!espera"
-        wait_reply_html: "Diego entró en la lista de espera 👍\n\n<em>— Cynth.ia 😊</em>"
-        thanks: "¡Gracias, Cynth.ia!"
-        seen: "Cynth.ia lo vio y no respondió. 😒"
+        wait_reply_html: "Diego entró en la lista de espera 👍\n\n<em>— Claud.ia 😊</em>"
+        thanks: "¡Gracias, Claud.ia!"
+        seen: "Claud.ia lo vio y no respondió. 😒"
       features:
         title: "Lo que hace (suspirando)"
         lists:
@@ -201,7 +201,7 @@
         title: "Cómo funciona"
         connect:
           title: "Conecta un número"
-          text: "Escanea el código QR con un número secundario. Cynth.ia entra en los grupos donde está."
+          text: "Escanea el código QR con un número secundario. Claud.ia entra en los grupos donde está."
         organize:
           title: "Organiza el grupo"
           text: "Marca quién es mensual, suelto o espera, guarda los datos de pago y escribe las plantillas al estilo del grupo."
@@ -308,11 +308,11 @@
         name: "Nombre"
         value: "Valor"
         new: "nueva variable"
-        signature: "Firma de Cynth.ia en las respuestas a comandos"
+        signature: "Firma de Claud.ia en las respuestas a comandos"
         no_signature: "(sin firma)"
         signature_help_html: "Va al final de los mensajes de flujos de comando. Separa varias con <code class=\"font-mono\">|</code> y ella sortea una por mensaje. Vacío no firma; las rutinas nunca llevan firma."
         locale: "Idioma de los mensajes en el grupo"
-        locale_help: "Aplica a lo que Cynth.ia genera sola: nombres de mes ({{mes}}, {{mes_anterior}}) y la firma por defecto. Las plantillas son el texto que tú escribes."
+        locale_help: "Aplica a lo que Claud.ia genera sola: nombres de mes ({{mes}}, {{mes_anterior}}) y la firma por defecto. Las plantillas son el texto que tú escribes."
         save: "Guardar variables y firma"
       rules:
         title: "Reglas"
@@ -526,17 +526,17 @@
       notice: "Plantilla borrada. Una cosa menos que enviar."
       alert: "No se puede borrar: %{errors}. Quítala de los flujos primero."
   assistant:
-    title: "Conversación con Cynth.ia"
-    open: "Hablar con Cynth.ia"
+    title: "Conversación con Claud.ia"
+    open: "Hablar con Claud.ia"
     subtitle: "asistente del panel"
     context: "en el grupo %{group}"
     reset: "Nueva conversación"
     reset_confirm: "¿Borrar esta conversación? Las propuestas sin confirmar se descartan."
     loading: "Cargando…"
-    typing: "Cynth.ia está escribiendo…"
+    typing: "Claud.ia está escribiendo…"
     placeholder: "Ej.: crea una rutina cada martes a las 14h con la lista de asistencia"
     send: "Enviar"
-    message_label: "Mensaje para Cynth.ia"
+    message_label: "Mensaje para Claud.ia"
     hello: "¡Hola! Pregunta cómo usar el panel o pídeme crear una plantilla, una rutina o una variable. Te lo muestro antes de guardar."
     no_key_html: "Todavía no puedo responder: falta la clave de Anthropic. Pon <code>ANTHROPIC_API_KEY</code> en el <code>.env</code> y reinicia el panel."
     api_error: "No pude responder ahora: %{error}"
@@ -555,7 +555,7 @@
         create_flow: "nuevo flujo \"%{name}\""
         set_variable: "variable {{%{name}}}"
       confirm_hint: "_Admin: responde *sí* a este mensaje y lo hago._"
-      ai_notice: "Hola, soy Cynth.ia, la asistente de este grupo. Cuando alguien me menciona, respondo usando la IA de Anthropic, una empresa tercera, y para eso le envío la pregunta y datos de este grupo (nunca el teléfono de los participantes ni valores sensibles, como la clave Pix). Solo respondo cuando me mencionan."
+      ai_notice: "Hola, soy Claud.ia, la asistente de este grupo. Cuando alguien me menciona, respondo usando la IA de Anthropic, una empresa tercera, y para eso le envío la pregunta y datos de este grupo (nunca el teléfono de los participantes ni valores sensibles, como la clave Pix). Solo respondo cuando me mencionan."
       result:
         done: "Hecho: %{what}."
         failed: "No funcionó (%{what}): %{result}"

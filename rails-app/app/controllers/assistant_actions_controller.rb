@@ -1,4 +1,4 @@
-# Confirma ou cancela uma ação proposta pela Cynth.ia no chat.
+# Confirma ou cancela uma ação proposta pela Claud.ia no chat.
 class AssistantActionsController < ApplicationController
   before_action :set_action
 

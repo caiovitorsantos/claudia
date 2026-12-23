@@ -13,7 +13,7 @@ class WhatsappGroup < ApplicationRecord
   validates :list_style, inclusion: { in: LIST_STYLES }
   validates :locale, inclusion: { in: LOCALES }
 
-  # Idioma das mensagens geradas pela Cynth.ia neste grupo (meses, assinatura padrão). Ao trocar,
+  # Idioma das mensagens geradas pela Claud.ia neste grupo (meses, assinatura padrão). Ao trocar,
   # quem ainda usa a assinatura padrão do idioma antigo recebe a do novo.
   before_save :translate_default_signature, if: :will_save_change_to_locale?
 
